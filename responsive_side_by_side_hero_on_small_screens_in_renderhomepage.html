@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Atelier — International Wholesale Muslim Fashion</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Display) & Jost (Body / UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            atelier: {
+              cream: '#FAF7F2',
+              creamDark: '#12100E',
+              cardLight: '#FFFFFF',
+              cardDark: '#1C1917',
+              surfaceLight: '#F3EFE8',
+              surfaceDark: '#26221F',
+              ink: '#1C1917',
+              inkMuted: '#57534E',
+              inkDark: '#F5F0E8',
+              inkDarkMuted: '#B8B0A4',
+              oxblood: '#6E2630',
+              oxbloodHover: '#541B23',
+              oxbloodDark: '#A84452',
+              oxbloodDarkHover: '#BE5665',
+              borderLight: '#E5DFD5',
+              borderDark: '#332D29',
+            }
+          },
+          boxShadow: {
+            subtle: '0 4px 20px -2px rgba(28, 25, 23, 0.05)',
+            elevated: '0 12px 32px -4px rgba(28, 25, 23, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth theme transitions */
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Jost', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F2;
+      color: #1C1917;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-color: #12100E;
+      color: #F5F0E8;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Accessible visible keyboard focus ring */
+    :focus-visible {
+      outline: 2px solid #6E2630;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    html.dark :focus-visible {
+      outline-color: #E28592;
+    }
+
+    /* Subtle motion & reduced-motion safety */
+    .motion-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+    }
+    @media (hover: hover) {
+      .motion-card:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Gallery zoom lens effect */
+    .zoom-image {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+    .zoom-image.is-zoomed {
+      transform: scale(1.75);
+      cursor: zoom-out;
+    }
+
+    /* Animated subtle motion background for Hero banner */
+    @keyframes gentleDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.05) translate3d(-1.2%, -0.8%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .hero-motion-layer {
+      animation: gentleDrift 18s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-motion-layer {
+        animation: none !important;
+      }
+    }
+
+    /* Custom subtle scrollbars for drawers/tables */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(110, 38, 48, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(110, 38, 48, 0.45);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-atelier-cream text-atelier-ink dark:bg-atelier-creamDark dark:text-atelier-inkDark antialiased selection:bg-atelier-oxblood selection:text-white">
+
+  <!-- Live Screen-Reader Announcement Region -->
+  <div id="aria-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT HEADER & ANNOUNCEMENT BAR                                  -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-atelier-borderLight dark:border-atelier-borderDark bg-atelier-cream/95 dark:bg-atelier-creamDark/95 backdrop-blur-md">
+    <!-- Top Announcement Bar -->
+    <div id="announcement-bar" class="bg-atelier-oxblood dark:bg-[#4A171F] text-white text-xs sm:text-sm py-2 px-4 text-center tracking-wide font-medium">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <span class="hidden md:inline text-white/80 text-xs">Global B2B Trade Desk • DDP &amp; Air/Sea Cargo</span>
+        <p class="mx-auto font-normal tracking-wider uppercase text-[11px] sm:text-xs">
+          Wholesale fashion at factory prices
+        </p>
+        <button type="button" onclick="navigateTo('shop')" class="hidden md:inline-flex items-center gap-1 text-xs underline underline-offset-4 hover:text-white/90">
+          Browse 2,000+ SKUs
+        </button>
+      </div>
+    </div>
+
+    <!-- Utility Bar: Country, Language, Dark Mode, Admin Config -->
+    <div class="border-b border-atelier-borderLight/70 dark:border-atelier-borderDark/70 bg-atelier-surfaceLight/60 dark:bg-atelier-surfaceDark/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs gap-2 overflow-x-auto">
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Country Selector (Flag + Name + Dial Code) -->
+          <label class="flex items-center gap-1.5 text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+            <span class="sr-only">Shipping Destination Country</span>
+            <select id="country-selector" onchange="handleCountryChange(this.value)" aria-label="Shipping country and dial code" class="bg-transparent font-medium text-atelier-ink dark:text-atelier-inkDark cursor-pointer pr-1 py-0.5">
+              <!-- Populated via JS -->
+            </select>
+          </label>
+
+          <span class="text-atelier-borderLight dark:text-atelier-borderDark">|</span>
+
+          <!-- Language Selector -->
+          <label class="flex items-center gap-1 text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+            <span class="sr-only">Language</span>
+            <select id="language-selector" onchange="handleLanguageChange(this.value)" aria-label="Select display language" class="bg-transparent font-medium text-atelier-ink dark:text-atelier-inkDark cursor-pointer py-0.5">
+              <option value="EN">EN</option>
+              <option value="AR">AR</option>
+              <option value="FR">FR</option>
+              <option value="ID">ID</option>
+              <option value="TR">TR</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="openAdminModal()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-atelier-oxblood/30 dark:border-atelier-oxbloodDark/40 text-atelier-oxblood dark:text-atelier-oxbloodDark hover:bg-atelier-oxblood hover:text-white dark:hover:bg-atelier-oxbloodDark dark:hover:text-white transition"
+            aria-label="Open Wholesale Admin and MOQ Configuration"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Wholesale Config</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            onclick="toggleDarkMode()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-atelier-ink dark:text-atelier-inkDark hover:bg-black/5 dark:hover:bg-white/10 transition"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+          >
+            <span id="theme-icon-sun" class="hidden">
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+              </svg>
+            </span>
+            <span id="theme-icon-moon">
+              <svg class="w-3.5 h-3.5 text-atelier-inkMuted" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+              </svg>
+            </span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Row -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <!-- Brand Logo -->
+      <a
+        href="#home"
+        onclick="event.preventDefault(); navigateTo('home');"
+        class="flex flex-col items-start shrink-0 group"
+        aria-label="Noor Atelier Wholesale Home"
+      >
+        <span id="brand-logo-text" class="font-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] uppercase text-atelier-ink dark:text-atelier-inkDark group-hover:text-atelier-oxblood dark:group-hover:text-atelier-oxbloodDark transition">
+          NOOR ATELIER
+        </span>
+        <span class="text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-atelier-inkMuted dark:text-atelier-inkDarkMuted -mt-1">
+          WHOLESALE ATELIER
+        </span>
+      </a>
+
+      <!-- Instant Search with Live Suggestions (across 2,000+ SKUs) -->
+      <div class="relative flex-1 max-w-md hidden md:block">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-atelier-inkMuted dark:text-atelier-inkDarkMuted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="header-search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Search 2,000+ SKUs, abayas, chiffon, SKU-104..."
+            aria-label="Search wholesale catalog across over 2,000 SKUs"
+            oninput="handleSearchInput(this.value, 'header-search-results')"
+            onfocus="handleSearchInput(this.value, 'header-search-results')"
+            onkeydown="if(event.key==='Enter'){submitSearchQuery(this.value);}"
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-atelier-surfaceLight dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark text-atelier-ink dark:text-atelier-inkDark placeholder:text-atelier-inkMuted/70 dark:placeholder:text-atelier-inkDarkMuted/70 focus:bg-white dark:focus:bg-atelier-cardDark transition"
+          />
+        </div>
+        <!-- Live Search Suggestions Dropdown -->
+        <div
+          id="header-search-results"
+          role="listbox"
+          aria-label="Search suggestions"
+          class="hidden absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-elevated overflow-hidden z-50"
+        ></div>
+      </div>
+
+      <!-- Primary Nav Links & Action Icons -->
+      <nav aria-label="Main wholesale navigation" class="flex items-center gap-1 sm:gap-2 lg:gap-4 shrink-0">
+        <button
+          type="button"
+          onclick="navigateTo('shop')"
+          class="px-2.5 sm:px-3 py-2 text-sm font-medium tracking-wide rounded-lg text-atelier-ink dark:text-atelier-inkDark hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark hover:bg-black/5 dark:hover:bg-white/5 transition"
+        >
+          Shop
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateTo('account')"
+          class="hidden sm:inline-flex px-2.5 py-2 text-sm font-medium tracking-wide rounded-lg text-atelier-ink dark:text-atelier-inkDark hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark hover:bg-black/5 dark:hover:bg-white/5 transition"
+        >
+          Account
+        </button>
+
+        <!-- Wishlist Button with Badge -->
+        <button
+          type="button"
+          onclick="navigateTo('wishlist')"
+          aria-label="Wishlist"
+          class="relative p-2.5 rounded-full text-atelier-ink dark:text-atelier-inkDark hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark hover:bg-black/5 dark:hover:bg-white/5 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span id="wishlist-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-atelier-oxblood dark:bg-atelier-oxbloodDark text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Button with Bulk Piece Count Badge -->
+        <button
+          type="button"
+          onclick="navigateTo('cart')"
+          aria-label="Wholesale bulk cart"
+          class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark dark:hover:bg-atelier-oxbloodDarkHover text-white text-xs sm:text-sm font-medium shadow-subtle transition"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-white text-xs font-semibold">0 pcs</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Search Bar Row -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <svg class="w-4 h-4 text-atelier-inkMuted dark:text-atelier-inkDarkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <input
+          id="mobile-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Search 2,000+ wholesale SKUs..."
+          aria-label="Search wholesale catalog on mobile"
+          oninput="handleSearchInput(this.value, 'mobile-search-results')"
+          onfocus="handleSearchInput(this.value, 'mobile-search-results')"
+          onkeydown="if(event.key==='Enter'){submitSearchQuery(this.value);}"
+          class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-atelier-surfaceLight dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark text-atelier-ink dark:text-atelier-inkDark"
+        />
+        <div
+          id="mobile-search-results"
+          role="listbox"
+          class="hidden absolute left-0 right-0 mt-1.5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-elevated overflow-hidden z-50"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (No alert() anywhere) -->
+  <div id="toast-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN DYNAMIC VIEW CONTAINER                                           -->
+  <!-- ===================================================================== -->
+  <main id="main-content" class="flex-1 w-full">
+    <!-- Dynamic pages rendered here by JavaScript -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer id="site-footer" class="border-t border-atelier-borderLight dark:border-atelier-borderDark bg-atelier-surfaceLight dark:bg-atelier-cardDark mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+        <!-- Brand & Contact Info -->
+        <div class="lg:col-span-4 space-y-4">
+          <div>
+            <span id="footer-brand-name" class="font-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] uppercase text-atelier-ink dark:text-atelier-inkDark">
+              NOOR ATELIER
+            </span>
+            <p class="mt-2 text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+              International B2B wholesale modest fashion house supplying boutiques, department stores, and regional distributors across 65+ countries.
+            </p>
+          </div>
+          <div class="space-y-1.5 text-sm text-atelier-ink dark:text-atelier-inkDark">
+            <p><span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Trade Desk:</span> wholesale@nooratelier-trade.example</p>
+            <p><span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Export Hub:</span> Dubai Design &amp; Modest Trade Zone • Istanbul • Kuala Lumpur</p>
+            <p><span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Hours:</span> Mon–Sat, 09:00 – 19:00 GST</p>
+          </div>
+
+          <!-- Social Icons -->
+          <div class="flex items-center gap-2.5 pt-1">
+            <a href="#instagram" onclick="event.preventDefault(); showToast('Noor Atelier Trade Instagram (@nooratelier.b2b)');" aria-label="Instagram" class="p-2.5 rounded-full border border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-surfaceDark hover:border-atelier-oxblood dark:hover:border-atelier-oxbloodDark transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#linkedin" onclick="event.preventDefault(); showToast('Noor Atelier B2B LinkedIn Trade Page');" aria-label="LinkedIn" class="p-2.5 rounded-full border border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-surfaceDark hover:border-atelier-oxblood dark:hover:border-atelier-oxbloodDark transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="#youtube" onclick="event.preventDefault(); showToast('Noor Atelier Runway & Fabric Lookbook Channel');" aria-label="YouTube" class="p-2.5 rounded-full border border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-surfaceDark hover:border-atelier-oxblood dark:hover:border-atelier-oxbloodDark transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Wholesale Catalog & Buyers -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <h3 class="font-display text-lg font-semibold tracking-wide">Wholesale Buyers</h3>
+          <ul class="space-y-2 text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+            <li><button type="button" onclick="navigateTo('shop')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Shop All Wholesale</button></li>
+            <li><button type="button" onclick="navigateTo('account')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">My Buyer Account</button></li>
+            <li><button type="button" onclick="navigateTo('wishlist')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Saved Wishlist</button></li>
+            <li><button type="button" onclick="navigateTo('cart')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Bulk Order Cart</button></li>
+            <li><button type="button" onclick="navigateTo('about')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">About Noor Atelier</button></li>
+            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Contact Trade Team</button></li>
+          </ul>
+        </div>
+
+        <!-- Policies & Support -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <h3 class="font-display text-lg font-semibold tracking-wide">Trade Policies &amp; FAQ</h3>
+          <ul class="space-y-2 text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+            <li><button type="button" onclick="navigateTo('shipping-policy')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Shipping &amp; Freight Policy</button></li>
+            <li><button type="button" onclick="navigateTo('returns-policy')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Wholesale Returns &amp; QC</button></li>
+            <li><button type="button" onclick="navigateTo('faq')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">B2B &amp; MOQ Frequently Asked Questions</button></li>
+            <li><button type="button" onclick="navigateTo('privacy')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Privacy Policy</button></li>
+            <li><button type="button" onclick="navigateTo('terms')" class="hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">Wholesale Terms of Sale</button></li>
+          </ul>
+        </div>
+
+        <!-- B2B Payments & Popup Preview -->
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="font-display text-lg font-semibold tracking-wide">B2B Settlement</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 text-[11px] font-semibold rounded bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">WIRE / SWIFT</span>
+            <span class="px-2.5 py-1 text-[11px] font-semibold rounded bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">L/C</span>
+            <span class="px-2.5 py-1 text-[11px] font-semibold rounded bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">VISA B2B</span>
+            <span class="px-2.5 py-1 text-[11px] font-semibold rounded bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">MASTERCARD</span>
+            <span class="px-2.5 py-1 text-[11px] font-semibold rounded bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">PAYPAL</span>
+          </div>
+
+          <div class="pt-2 space-y-2">
+            <button
+              type="button"
+              onclick="openPromoPopup(true)"
+              class="w-full text-left px-3 py-2 rounded-lg text-xs border border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-surfaceDark hover:border-atelier-oxblood dark:hover:border-atelier-oxbloodDark transition"
+            >
+              Preview Buyer Promo Popup
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-atelier-borderLight dark:border-atelier-borderDark flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+        <p id="footer-copyright">© 2026 Noor Atelier International Wholesale. All rights reserved. Prices shown in USD per piece.</p>
+        <p>MOQ enforced per SKU at bulk add-to-cart • Custom OEM &amp; private label available.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING WHATSAPP SUPPORT WIDGET (5 CONFIGURABLE DEPARTMENT LINKS)    -->
+  <!-- ===================================================================== -->
+  <div id="whatsapp-widget" class="fixed bottom-5 right-5 z-40">
+    <!-- Popover Menu -->
+    <div
+      id="whatsapp-popover"
+      role="dialog"
+      aria-label="WhatsApp Wholesale Support Departments"
+      class="hidden mb-3 w-80 sm:w-88 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-elevated overflow-hidden"
+    >
+      <div class="bg-atelier-oxblood dark:bg-[#4A171F] text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <p class="font-display text-lg font-semibold leading-tight">Wholesale WhatsApp Desk</p>
+          <p class="text-[11px] text-white/80">Direct reply from our export coordinators</p>
+        </div>
+        <button type="button" onclick="toggleWhatsAppPopover(false)" aria-label="Close WhatsApp support menu" class="p-1 rounded-full hover:bg-white/15">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="whatsapp-links-list" class="p-2.5 space-y-1.5 max-h-80 overflow-y-auto">
+        <!-- Populated dynamically from state.whatsappDepartments -->
+      </div>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button
+      id="whatsapp-fab"
+      type="button"
+      onclick="toggleWhatsAppPopover()"
+      aria-label="Open WhatsApp Wholesale Support"
+      aria-expanded="false"
+      class="ml-auto flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#1F7A4C] hover:bg-[#18623C] text-white shadow-elevated font-medium text-sm transition"
+    >
+      <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.484 1.336 5.008L2 22l5.141-1.348a9.93 9.93 0 004.89 1.248h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.055A9.913 9.913 0 0012.031 2zm5.824 14.148c-.242.68-1.402 1.297-1.93 1.379-.5.078-1.148.113-1.852-.113-.426-.137-.977-.32-1.688-.625-2.969-1.281-4.91-4.262-5.059-4.461-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.035-2.469.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.242.582.828 2.02.902 2.168.074.148.121.32.023.516-.098.199-.148.32-.293.492-.148.172-.312.387-.445.516-.148.148-.301.309-.129.605.172.297.766 1.262 1.645 2.043 1.129 1.008 2.082 1.32 2.379 1.469.297.148.469.125.645-.074.176-.199.742-.867.941-1.164.199-.297.398-.246.672-.148.273.098 1.73.816 2.027.965.297.148.496.223.57.348.074.125.074.719-.168 1.398z"/>
+      </svg>
+      <span class="hidden sm:inline">WhatsApp Desk</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SINGLE PROMOTIONAL / WHOLESALE BUYER POPUP (SHOWN ONCE PER VISITOR) -->
+  <!-- ===================================================================== -->
+  <div
+    id="promo-popup-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="promo-popup-title"
+    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+  >
+    <div class="relative w-full max-w-lg rounded-2xl bg-atelier-cream dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-elevated overflow-hidden">
+      <button
+        type="button"
+        onclick="closePromoPopup()"
+        aria-label="Close wholesale promotion popup"
+        class="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-white/90 dark:bg-atelier-surfaceDark text-atelier-ink dark:text-atelier-inkDark hover:bg-white transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12">
+        <div class="sm:col-span-5 bg-white flex items-center justify-center p-4 border-b sm:border-b-0 sm:border-r border-atelier-borderLight dark:border-atelier-borderDark">
+          <img
+            src="https://placehold.co/320x420/FFFFFF/6E2630?text=NOOR+ATELIER%0ARamadan+%26+Eid%0ABulk+Allocation"
+            alt="Seasonal Wholesale Collection"
+            class="w-full h-44 sm:h-full object-contain rounded-lg"
+          />
+        </div>
+        <div class="sm:col-span-7 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-atelier-oxblood/10 dark:bg-atelier-oxbloodDark/20 text-atelier-oxblood dark:text-atelier-oxbloodDark">
+              Seasonal Buyer Privilege
+            </span>
+            <h3 id="promo-popup-title" class="font-display text-2xl font-semibold leading-snug">
+              <span id="promo-popup-headline">5% Off First Bulk Order Over 50 Pieces</span>
+            </h3>
+            <p id="promo-popup-body" class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+              Mix &amp; match colors, fabrics, and sizes across Abayas, Jalabiyas, and Prayer Sets with factory-direct dispatch.
+            </p>
+          </div>
+
+          <form onsubmit="handlePopupClaim(event)" class="space-y-2.5">
+            <input
+              type="email"
+              required
+              placeholder="Enter your business email"
+              aria-label="Business email for wholesale offer"
+              class="w-full px-3.5 py-2 text-sm rounded-lg bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark text-atelier-ink dark:text-atelier-inkDark"
+            />
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-lg bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark dark:hover:bg-atelier-oxbloodDarkHover text-white text-sm font-medium transition"
+            >
+              Claim Trade Code: NOOR5B2B
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- WHOLESALE ADMIN / CONFIGURATION MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-modal-title"
+    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-atelier-cream dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-elevated overflow-hidden">
+      <div class="px-6 py-4 border-b border-atelier-borderLight dark:border-atelier-borderDark flex items-center justify-between bg-white dark:bg-atelier-surfaceDark">
+        <div>
+          <h2 id="admin-modal-title" class="font-display text-2xl font-semibold">Wholesale Configurator &amp; Admin</h2>
+          <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Adjust MOQs, fabric/style/design add-on prices, brand name, and popup settings live.</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" aria-label="Close wholesale configurator" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="admin-modal-body" class="p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- Populated dynamically by renderAdminModal() -->
+      </div>
+
+      <div class="px-6 py-4 border-t border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-surfaceDark flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="resetAdminDefaults()" class="px-4 py-2 rounded-lg text-xs font-medium border border-atelier-borderLight dark:border-atelier-borderDark hover:bg-black/5 dark:hover:bg-white/5 transition">
+          Reset Defaults
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg text-xs font-medium border border-atelier-borderLight dark:border-atelier-borderDark">
+            Cancel
+          </button>
+          <button type="button" onclick="saveAdminSettings()" class="px-5 py-2 rounded-lg text-xs font-medium bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark text-white transition">
+            Save &amp; Apply Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * ======================================================================
+     * 1. STATE & DATA MODEL
+     * ======================================================================
+     * - Core wholesale products (with real Color stock variants)
+     * - ~2,000 simulated catalog index entries for instant search/pagination
+     * - Non-stock add-on price adjustments: Fabric, Style, Design
+     * - Product-level MOQ enforcement
+     */
+
+    const CATEGORIES = [
+      { id: 'Abayas', name: 'Abayas', countLabel: '480+ SKUs', desc: 'Open, closed, butterfly & tailored modest silhouettes' },
+      { id: 'Jalabiyas', name: 'Jalabiyas', countLabel: '320+ SKUs', desc: 'Embroidered kaftans & resort-ready flowing drapes' },
+      { id: 'Hijabs', name: 'Hijabs', countLabel: '410+ SKUs', desc: 'Jersey, georgette, modal, pashmina & instant wraps' },
+      { id: 'Dresses', name: 'Dresses', countLabel: '340+ SKUs', desc: 'Modest tiered maxis, shirt dresses & occasion wear' },
+      { id: 'Prayer Wear', name: 'Prayer Wear', countLabel: '160+ SKUs', desc: 'Breathable one-piece & two-piece travel prayer sets' },
+      { id: 'Sets', name: 'Sets', countLabel: '190+ SKUs', desc: 'Coordinated tunics, wide trousers & matching hijabs' },
+      { id: 'Accessories', name: 'Accessories', countLabel: '100+ SKUs', desc: 'Magnetic pins, underscarves, belts & structured totes' },
+    ];
+
+    const COUNTRIES = [
+      { code: 'US', flag: '🇺🇸', name: 'United States', dial: '+1', shippingRatePerPc: 2.2 },
+      { code: 'GB', flag: '🇬🇧', name: 'United Kingdom', dial: '+44', shippingRatePerPc: 2.0 },
+      { code: 'AE', flag: '🇦🇪', name: 'United Arab Emirates', dial: '+971', shippingRatePerPc: 1.1 },
+      { code: 'SA', flag: '🇸🇦', name: 'Saudi Arabia', dial: '+966', shippingRatePerPc: 1.3 },
+      { code: 'MY', flag: '🇲🇾', name: 'Malaysia', dial: '+60', shippingRatePerPc: 1.4 },
+      { code: 'PK', flag: '🇵🇰', name: 'Pakistan', dial: '+92', shippingRatePerPc: 1.2 },
+      { code: 'FR', flag: '🇫🇷', name: 'France', dial: '+33', shippingRatePerPc: 2.1 },
+      { code: 'ID', flag: '🇮🇩', name: 'Indonesia', dial: '+62', shippingRatePerPc: 1.5 },
+      { code: 'TR', flag: '🇹🇷', name: 'Turkey', dial: '+90', shippingRatePerPc: 1.4 },
+      { code: 'CA', flag: '🇨🇦', name: 'Canada', dial: '+1', shippingRatePerPc: 2.3 },
+    ];
+
+    /**
+     * Generates a clean, high-resolution SVG abaya illustration data URL on a crisp
+     * light/white studio background tinted with the color swatch so cards & galleries
+     * always display authentic abaya silhouettes with zero broken external images.
+     */
+    function buildAbayaStudioImage(title, variantLabel, accentHex, trimHex) {
+      const safeTitle = String(title || 'Abaya').replace(/[<>&"]/g, '');
+      const safeVariant = String(variantLabel || 'Studio').replace(/[<>&"]/g, '');
+      const fillCol = /^#[0-9A-Fa-f]{3,6}$/.test(accentHex) ? accentHex : '#1C1917';
+      const trimCol = /^#[0-9A-Fa-f]{3,6}$/.test(trimHex) ? trimHex : '#6E2630';
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="72%" stop-color="#FAF8F5"/>
+            <stop offset="100%" stop-color="#F2ECE3"/>
+          </linearGradient>
+          <filter id="softShadow" x="-15%" y="-10%" width="130%" height="125%">
+            <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1C1917" flood-opacity="0.11"/>
+          </filter>
+        </defs>
+        <rect width="900" height="1125" fill="url(#bgGrad)"/>
+        <ellipse cx="450" cy="1005" rx="210" ry="20" fill="#1C1917" opacity="0.08"/>
+        <g filter="url(#softShadow)">
+          <!-- Flowing Modest Abaya Silhouette -->
+          <path d="M405 185 L495 185 L525 235 L645 315 L695 620 L635 632 L592 385 L575 375 L618 985 L282 985 L325 375 L308 385 L265 632 L205 620 L255 315 L375 235 Z" fill="${fillCol}"/>
+          <!-- Center Vertical Placket & Collar Trim -->
+          <path d="M405 185 Q450 235 495 185 L465 242 L450 985 L450 242 Z" fill="${trimCol}" opacity="0.85"/>
+          <!-- Subtle Fabric Drape Folds -->
+          <path d="M365 275 Q352 630 342 985" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3" fill="none"/>
+          <path d="M535 275 Q548 630 558 985" stroke="#000000" stroke-opacity="0.18" stroke-width="3" fill="none"/>
+          <!-- Cuff Accents -->
+          <rect x="202" y="608" width="64" height="18" rx="4" transform="rotate(-10 202 608)" fill="${trimCol}"/>
+          <rect x="634" y="596" width="64" height="18" rx="4" transform="rotate(10 634 596)" fill="${trimCol}"/>
+          <!-- Hem Trim Band -->
+          <rect x="282" y="966" width="336" height="14" fill="${trimCol}" opacity="0.9"/>
+        </g>
+        <text x="450" y="1055" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1C1917" letter-spacing="1">${safeTitle}</text>
+        <text x="450" y="1085" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#6E2630" letter-spacing="2">${safeVariant.toUpperCase()}</text>
+      </svg>`;
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    /**
+     * Inline fallback handler (onerror) so if any image fails to load, it gracefully
+     * swaps to a clean white-background studio abaya SVG fallback without breaking layout.
+     */
+    function handleAbayaImageError(imgEl, label) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+      imgEl.dataset.fallbackApplied = 'true';
+      imgEl.src = buildAbayaStudioImage(label || 'Noor Atelier Abaya', 'Studio Fallback', '#1C1917', '#6E2630');
+    }
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'prod-abaya-01',
+        sku: 'NA-ABY-101',
+        name: 'Al-Noor Tailored Belted Abaya',
+        category: 'Abayas',
+        basePrice: 20.00,
+        moq: 5,
+        featured: true,
+        newArrival: true,
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Architectural drape abaya crafted for year-round boutique rotation. Includes matching waist tie and reinforced French seams for commercial laundering.',
+        colors: [
+          { name: 'Midnight Onyx', hex: '#18181B', stock: 340, image: 'https://i.pinimg.com/736x/46/e3/89/46e389adbc7e271e934644742c320baf.jpg' },
+          { name: 'Muted Oxblood', hex: '#6E2630', stock: 195, image: 'https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg' },
+          { name: 'Warm Sand', hex: '#C8B294', stock: 120, image: 'https://i.pinimg.com/736x/b7/c7/cb/b7c7cb72a832134d9c8ce289c3425cc4.jpg' },
+          { name: 'Slate Sage', hex: '#5C6F68', stock: 85, image: 'https://i.pinimg.com/736x/75/2c/6e/752c6e7a33cff0feab3ed92171da6114.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe', 'Silk Blend'],
+        allowedStyles: ['Classic Open', 'Front Zip', 'Belted Kimono'],
+        allowedDesigns: ['Minimalist Plain', 'Hand-Embroidered Cuff', 'Pearl Trim'],
+      },
+      {
+        id: 'prod-abaya-02',
+        sku: 'NA-ABY-108',
+        name: 'Safiya Double-Layer Butterfly Abaya',
+        category: 'Abayas',
+        basePrice: 24.00,
+        moq: 6,
+        featured: true,
+        newArrival: false,
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Fluid double-layer outer mantle with inner slip dress option. High-margin flagship SKU for Gulf and European modest retailers.',
+        colors: [
+          { name: 'Espresso Bean', hex: '#3B2820', stock: 210, image: 'https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg' },
+          { name: 'Jet Black', hex: '#111111', stock: 410, image: 'https://i.pinimg.com/736x/46/e3/89/46e389adbc7e271e934644742c320baf.jpg' },
+          { name: 'Dusty Rose', hex: '#B87D82', stock: 94, image: 'https://i.pinimg.com/236x/d2/72/b6/d272b6c776429ae5975bef16183f8b25.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe', 'Silk Blend'],
+        allowedStyles: ['Classic Open', 'Belted Kimono'],
+        allowedDesigns: ['Minimalist Plain', 'Hand-Embroidered Cuff'],
+      },
+      {
+        id: 'prod-jalabiya-01',
+        sku: 'NA-JAL-204',
+        name: 'Zaynab Resort Embroidered Jalabiya',
+        category: 'Jalabiyas',
+        basePrice: 22.00,
+        moq: 5,
+        featured: true,
+        newArrival: true,
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Relaxed geometric yoke jalabiya designed for Eid capsules, resort boutiques, and warm-weather wholesale assortments.',
+        colors: [
+          { name: 'Ivory Cream', hex: '#EFE9DC', stock: 260, image: 'https://i.pinimg.com/736x/b7/c7/cb/b7c7cb72a832134d9c8ce289c3425cc4.jpg' },
+          { name: 'Deep Burgundy', hex: '#5A1E28', stock: 150, image: 'https://i.pinimg.com/736x/75/2c/6e/752c6e7a33cff0feab3ed92171da6114.jpg' },
+          { name: 'Olive Moss', hex: '#556347', stock: 130, image: 'https://i.pinimg.com/236x/d2/72/b6/d272b6c776429ae5975bef16183f8b25.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe', 'Silk Blend'],
+        allowedStyles: ['Classic Open', 'Front Zip'],
+        allowedDesigns: ['Minimalist Plain', 'Hand-Embroidered Cuff', 'Pearl Trim'],
+      },
+      {
+        id: 'prod-hijab-01',
+        sku: 'NA-HJB-302',
+        name: 'Layla Featherlight Modal Jersey Hijab',
+        category: 'Hijabs',
+        basePrice: 6.50,
+        moq: 12,
+        featured: true,
+        newArrival: true,
+        sizes: ['One Size', 'XL Wrap'],
+        description: 'Non-slip breathable modal jersey wrap with raw rolled edges. Essential high-turnover replenishment item for retail counters.',
+        colors: [
+          { name: 'Oatmeal Taupe', hex: '#B6A38E', stock: 680, image: 'https://i.pinimg.com/236x/d2/72/b6/d272b6c776429ae5975bef16183f8b25.jpg' },
+          { name: 'Midnight Onyx', hex: '#18181B', stock: 920, image: 'https://i.pinimg.com/736x/46/e3/89/46e389adbc7e271e934644742c320baf.jpg' },
+          { name: 'Muted Oxblood', hex: '#6E2630', stock: 430, image: 'https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg' },
+          { name: 'Stone Grey', hex: '#8E8B84', stock: 310, image: 'https://i.pinimg.com/736x/b7/c7/cb/b7c7cb72a832134d9c8ce289c3425cc4.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe', 'Silk Blend'],
+        allowedStyles: ['Classic Open', 'Belted Kimono'],
+        allowedDesigns: ['Minimalist Plain', 'Pearl Trim'],
+      },
+      {
+        id: 'prod-dress-01',
+        sku: 'NA-DRS-409',
+        name: 'Amina Tiered Modest Maxi Dress',
+        category: 'Dresses',
+        basePrice: 21.00,
+        moq: 5,
+        featured: false,
+        newArrival: true,
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Full-length modest tiered maxi with blouson sleeves and concealed side pockets. Ready for private label neck tags.',
+        colors: [
+          { name: 'Navy Ink', hex: '#1E293B', stock: 225, image: 'https://i.pinimg.com/736x/75/2c/6e/752c6e7a33cff0feab3ed92171da6114.jpg' },
+          { name: 'Warm Sand', hex: '#C8B294', stock: 175, image: 'https://i.pinimg.com/736x/b7/c7/cb/b7c7cb72a832134d9c8ce289c3425cc4.jpg' },
+          { name: 'Muted Oxblood', hex: '#6E2630', stock: 140, image: 'https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe', 'Silk Blend'],
+        allowedStyles: ['Classic Open', 'Front Zip', 'Belted Kimono'],
+        allowedDesigns: ['Minimalist Plain', 'Hand-Embroidered Cuff'],
+      },
+      {
+        id: 'prod-prayer-01',
+        sku: 'NA-PRY-501',
+        name: 'Safa Travel Prayer Garment Set',
+        category: 'Prayer Wear',
+        basePrice: 15.00,
+        moq: 6,
+        featured: true,
+        newArrival: false,
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Wrinkle-resistant one-piece prayer ensemble packed with a compact drawstring pouch for travel and gifting channels.',
+        colors: [
+          { name: 'Ivory Cream', hex: '#EFE9DC', stock: 540, image: 'https://i.pinimg.com/736x/b7/c7/cb/b7c7cb72a832134d9c8ce289c3425cc4.jpg' },
+          { name: 'Slate Sage', hex: '#5C6F68', stock: 290, image: 'https://i.pinimg.com/736x/75/2c/6e/752c6e7a33cff0feab3ed92171da6114.jpg' },
+          { name: 'Dusty Rose', hex: '#B87D82', stock: 215, image: 'https://i.pinimg.com/236x/d2/72/b6/d272b6c776429ae5975bef16183f8b25.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe'],
+        allowedStyles: ['Classic Open', 'Front Zip'],
+        allowedDesigns: ['Minimalist Plain', 'Pearl Trim'],
+      },
+      {
+        id: 'prod-set-01',
+        sku: 'NA-SET-605',
+        name: 'Maryam Tunic & Wide Trouser Co-ord',
+        category: 'Sets',
+        basePrice: 26.50,
+        moq: 5,
+        featured: false,
+        newArrival: true,
+        sizes: ['S', 'M', 'L', 'XL'],
+        description: 'Two-piece matching tunic and palazzo trouser wholesale set engineered for consistent sizing across international size runs.',
+        colors: [
+          { name: 'Espresso Bean', hex: '#3B2820', stock: 185, image: 'https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg' },
+          { name: 'Olive Moss', hex: '#556347', stock: 160, image: 'https://i.pinimg.com/736x/75/2c/6e/752c6e7a33cff0feab3ed92171da6114.jpg' },
+          { name: 'Midnight Onyx', hex: '#18181B', stock: 300, image: 'https://i.pinimg.com/736x/46/e3/89/46e389adbc7e271e934644742c320baf.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Premium Crepe', 'Silk Blend'],
+        allowedStyles: ['Classic Open', 'Belted Kimono'],
+        allowedDesigns: ['Minimalist Plain', 'Hand-Embroidered Cuff', 'Pearl Trim'],
+      },
+      {
+        id: 'prod-acc-01',
+        sku: 'NA-ACC-702',
+        name: 'Hoor Snag-Free Magnetic Hijab Pins (12-Pack Box)',
+        category: 'Accessories',
+        basePrice: 8.00,
+        moq: 10,
+        featured: false,
+        newArrival: false,
+        sizes: ['12-Pc Box', '24-Pc Box'],
+        description: 'High-gauss matte finish magnetic pins that protect delicate chiffon and silk weaves without piercing fibers.',
+        colors: [
+          { name: 'Brushed Gold', hex: '#C5A059', stock: 750, image: 'https://i.pinimg.com/236x/d2/72/b6/d272b6c776429ae5975bef16183f8b25.jpg' },
+          { name: 'Matte Black', hex: '#1C1917', stock: 890, image: 'https://i.pinimg.com/736x/46/e3/89/46e389adbc7e271e934644742c320baf.jpg' },
+          { name: 'Muted Oxblood', hex: '#6E2630', stock: 340, image: 'https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg' },
+        ],
+        allowedFabrics: ['Standard Nidha', 'Silk Blend'],
+        allowedStyles: ['Classic Open'],
+        allowedDesigns: ['Minimalist Plain', 'Pearl Trim'],
+      },
+    ];
+
+    /**
+     * Generates a rich ~2,000-item catalog dataset so search, filtering,
+     * and pagination behave like a full-scale B2B wholesale catalog.
+     */
+    function generateCatalogIndex(baseProducts) {
+      const list = [...baseProducts];
+      const prefixes = ['Royal', ' Medina', 'Yasmin', 'Selene', 'Zahara', 'Breeze', 'Imperial', 'Aurelia', 'Noorani', 'Caspian'];
+      const suffixes = ['Edition', 'Classic', 'Atelier Cut', 'Luxe Line', 'Reserve', 'Studio'];
+      const fabrics = ['Standard Nidha', 'Premium Crepe', 'Silk Blend'];
+      const styles = ['Classic Open', 'Front Zip', 'Belted Kimono'];
+      const designs = ['Minimalist Plain', 'Hand-Embroidered Cuff', 'Pearl Trim'];
+
+      let counter = 1000;
+      for (let i = baseProducts.length; i < 2000; i++) {
+        counter++;
+        const template = baseProducts[i % baseProducts.length];
+        const pref = prefixes[i % prefixes.length].trim();
+        const suff = suffixes[(i * 3) % suffixes.length];
+        const priceDelta = Number((((i % 7) - 2) * 1.5).toFixed(2));
+        const unitPrice = Math.max(5.5, Number((template.basePrice + priceDelta).toFixed(2)));
+        const moqVal = [5, 6, 8, 10, 12][i % 5];
+
+        list.push({
+          ...template,
+          id: `prod-cat-${counter}`,
+          sku: `NA-${template.category.slice(0, 3).toUpperCase()}-${counter}`,
+          name: `${pref} ${template.category.slice(0, -1) || template.category} ${suff}`,
+          basePrice: unitPrice,
+          moq: moqVal,
+          featured: i % 19 === 0,
+          newArrival: i % 11 === 0,
+          defaultFabric: fabrics[i % fabrics.length],
+          defaultStyle: styles[i % styles.length],
+          defaultDesign: designs[i % designs.length],
+          isGenerated: true,
+        });
+      }
+      return list;
+    }
+
+    const state = {
+      darkMode: false,
+      currentPage: 'home', // home | shop | category | pdp | cart | checkout | account | wishlist | contact | about | shipping-policy | returns-policy | faq | privacy | terms
+      selectedCategory: null,
+      selectedProductId: 'prod-abaya-01',
+      countryCode: 'US',
+      language: 'EN',
+      brandName: 'NOOR ATELIER',
+      announcementText: 'Wholesale fashion at factory prices',
+      heroUseMotion: true,
+      popupHeadline: '5% Off First Bulk Order Over 50 Pieces',
+      popupBody: 'Mix & match colors, fabrics, and sizes across Abayas, Jalabiyas, and Prayer Sets with factory-direct dispatch.',
+      popupDelaySec: 11,
+      popupShownThisSession: false,
+
+      // Non-stock add-on price adjustments (configurable in Admin)
+      fabricAddons: {
+        'Standard Nidha': 0,
+        'Premium Crepe': 5,
+        'Silk Blend': 9,
+      },
+      styleAddons: {
+        'Classic Open': 0,
+        'Front Zip': 2,
+        'Belted Kimono': 3,
+      },
+      designAddons: {
+        'Minimalist Plain': 0,
+        'Hand-Embroidered Cuff': 5,
+        'Pearl Trim': 4,
+      },
+
+      // 5 configurable WhatsApp department links
+      whatsappDepartments: [
+        { id: 'sales', dept: 'Sales & Bulk Quotes', detail: 'MOQ tiers, proforma invoices & stock checks', phone: '971501234567', text: 'Hello Noor Atelier Sales Desk, I need a wholesale bulk quote.' },
+        { id: 'oem', dept: 'Custom Designs & OEM', detail: 'Private labels, custom embroidery & fabric runs', phone: '971501234568', text: 'Hello Noor Atelier OEM Team, inquiring about custom wholesale designs.' },
+        { id: 'shipping', dept: 'International Shipping & Customs', detail: 'DHL/FedEx express, air cargo & sea freight', phone: '971501234569', text: 'Hello Shipping Desk, I have a question on international freight & customs.' },
+        { id: 'orders', dept: 'Order Tracking & Support', detail: 'Dispatch status, packing lists & QC support', phone: '971501234570', text: 'Hello Order Support, I need assistance with a wholesale order.' },
+        { id: 'regional', dept: 'Regional Desk (MENA / EU / NA)', detail: 'Dedicated territory account managers', phone: '971501234571', text: 'Hello Regional Desk, connecting regarding distribution in my country.' },
+      ],
+
+      products: INITIAL_PRODUCTS,
+      catalog: [],
+      wishlist: ['prod-abaya-01', 'prod-hijab-01'],
+      cart: [
+        {
+          lineId: 'line-init-1',
+          productId: 'prod-abaya-01',
+          sku: 'NA-ABY-101',
+          name: 'Al-Noor Tailored Belted Abaya',
+          colorName: 'Muted Oxblood',
+          colorHex: '#6E2630',
+          image: buildAbayaStudioImage('Al-Noor Tailored Belted Abaya', 'Muted Oxblood', '#6E2630', '#D6B89C'),
+          fabric: 'Premium Crepe',
+          style: 'Classic Open',
+          design: 'Hand-Embroidered Cuff',
+          unitPrice: 30.00, // $20 base + $5 crepe + $5 embroidered
+          moq: 5,
+          quantities: { S: 2, M: 3, L: 2, XL: 1 }, // 8 pcs (>= MOQ 5)
+        },
+      ],
+
+      // Shop & Category filters
+      shopFilters: {
+        search: '',
+        category: 'All',
+        maxPrice: 60,
+        size: 'All',
+        fabric: 'All',
+        style: 'All',
+        design: 'All',
+        colorHex: 'All',
+        featuredOnly: false,
+        newArrivalOnly: false,
+        sort: 'featured',
+        page: 1,
+        perPage: 12,
+      },
+    };
+
+    state.catalog = generateCatalogIndex(state.products);
+
+    // ======================================================================
+    // 2. PRICING, MOQ & CART HELPERS
+    // ======================================================================
+
+    function getProductById(id) {
+      return state.catalog.find((p) => p.id === id) || state.products.find((p) => p.id === id) || state.products[0];
+    }
+
+    /**
+     * Computes dynamic per-piece wholesale price from basePrice + non-stock add-ons.
+     * Example: Base $20 + Standard Nidha ($0) + Classic Open ($0) + Minimalist Plain ($0) = $20
+     *          Base $20 + Premium Crepe ($5) + Classic Open ($0) + Hand-Embroidered Cuff ($5) = $30
+     */
+    function calculateDynamicUnitPrice(product, fabric, style, design) {
+      const base = Number(product.basePrice) || 0;
+      const fAdd = Number(state.fabricAddons[fabric] ?? 0);
+      const sAdd = Number(state.styleAddons[style] ?? 0);
+      const dAdd = Number(state.designAddons[design] ?? 0);
+      return Number((base + fAdd + sAdd + dAdd).toFixed(2));
+    }
+
+    function sumQuantities(qtyMap) {
+      return Object.values(qtyMap || {}).reduce((acc, v) => acc + (parseInt(v, 10) || 0), 0);
+    }
+
+    function getTotalCartPieces() {
+      return state.cart.reduce((sum, item) => sum + sumQuantities(item.quantities), 0);
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => {
+        const pcs = sumQuantities(item.quantities);
+        return sum + pcs * item.unitPrice;
+      }, 0);
+    }
+
+    function getSelectedCountry() {
+      return COUNTRIES.find((c) => c.code === state.countryCode) || COUNTRIES[0];
+    }
+
+    function formatUSD(amount) {
+      return `$${Number(amount || 0).toFixed(2)}`;
+    }
+
+    // ======================================================================
+    // 3. ACCESSIBILITY, TOASTS & THEME
+    // ======================================================================
+
+    function announceLive(message) {
+      const el = document.getElementById('aria-live-region');
+      if (el) {
+        el.textContent = '';
+        setTimeout(() => { el.textContent = message; }, 40);
+      }
+    }
+
+    function showToast(message) {
+      announceLive(message);
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-atelier-ink dark:bg-white text-white dark:text-atelier-ink text-xs sm:text-sm font-medium shadow-elevated border border-white/10 dark:border-black/10 flex items-center gap-2.5 transition';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-atelier-oxbloodDark shrink-0"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      applyDarkMode();
+    }
+
+    function applyDarkMode() {
+      const html = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      const label = document.getElementById('theme-label');
+
+      if (state.darkMode) {
+        html.classList.add('dark');
+        btn?.setAttribute('aria-pressed', 'true');
+        sun?.classList.remove('hidden');
+        moon?.classList.add('hidden');
+        if (label) label.textContent = 'Light';
+      } else {
+        html.classList.remove('dark');
+        btn?.setAttribute('aria-pressed', 'false');
+        sun?.classList.add('hidden');
+        moon?.classList.remove('hidden');
+        if (label) label.textContent = 'Dark';
+      }
+    }
+
+    // ======================================================================
+    // 4. HEADER, FOOTER & WHATSAPP WIDGET SYNC
+    // ======================================================================
+
+    function initChromeControls() {
+      const countrySel = document.getElementById('country-selector');
+      if (countrySel) {
+        countrySel.innerHTML = COUNTRIES.map(
+          (c) => `<option value="${c.code}" ${c.code === state.countryCode ? 'selected' : ''}>${c.flag} ${c.name} (${c.dial})</option>`
+        ).join('');
+      }
+
+      const langSel = document.getElementById('language-selector');
+      if (langSel) langSel.value = state.language;
+
+      syncChromeTextAndBadges();
+      renderWhatsAppPopover();
+    }
+
+    function syncChromeTextAndBadges() {
+      const logoEl = document.getElementById('brand-logo-text');
+      if (logoEl) logoEl.textContent = state.brandName;
+
+      const footerBrand = document.getElementById('footer-brand-name');
+      if (footerBrand) footerBrand.textContent = state.brandName;
+
+      const annBar = document.querySelector('#announcement-bar p');
+      if (annBar) annBar.textContent = state.announcementText;
+
+      const wishlistBadge = document.getElementById('wishlist-badge');
+      if (wishlistBadge) wishlistBadge.textContent = String(state.wishlist.length);
+
+      const cartBadge = document.getElementById('cart-badge');
+      if (cartBadge) cartBadge.textContent = `${getTotalCartPieces()} pcs`;
+
+      document.title = `${state.brandName} — International Wholesale Muslim Fashion`;
+    }
+
+    function handleCountryChange(code) {
+      state.countryCode = code;
+      const country = getSelectedCountry();
+      showToast(`Destination set to ${country.flag} ${country.name} (${country.dial})`);
+      if (state.currentPage === 'cart' || state.currentPage === 'checkout') {
+        renderCurrentPage();
+      }
+    }
+
+    function handleLanguageChange(lang) {
+      state.language = lang;
+      showToast(`Display language switched to ${lang}`);
+    }
+
+    function toggleWhatsAppPopover(forceState) {
+      const pop = document.getElementById('whatsapp-popover');
+      const fab = document.getElementById('whatsapp-fab');
+      if (!pop) return;
+      const willOpen = typeof forceState === 'boolean' ? forceState : pop.classList.contains('hidden');
+      pop.classList.toggle('hidden', !willOpen);
+      fab?.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function renderWhatsAppPopover() {
+      const container = document.getElementById('whatsapp-links-list');
+      if (!container) return;
+
+      container.innerHTML = state.whatsappDepartments.map((dept) => {
+        const waUrl = `https://wa.me/${encodeURIComponent(dept.phone)}?text=${encodeURIComponent(dept.text)}`;
+        return `
+          <a
+            href="${waUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block p-2.5 rounded-xl border border-atelier-borderLight/80 dark:border-atelier-borderDark/80 hover:border-[#1F7A4C] hover:bg-[#1F7A4C]/5 transition"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-atelier-ink dark:text-atelier-inkDark">${escapeHtml(dept.dept)}</span>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#1F7A4C]/15 text-[#1F7A4C] dark:text-[#58C48B]">WhatsApp</span>
+            </div>
+            <p class="text-[11px] text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-0.5">${escapeHtml(dept.detail)}</p>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // ======================================================================
+    // 5. INSTANT SEARCH WITH LIVE SUGGESTIONS (2,000+ CATALOG)
+    // ======================================================================
+
+    function handleSearchInput(query, dropdownId) {
+      const box = document.getElementById(dropdownId);
+      if (!box) return;
+      const trimmed = (query || '').trim().toLowerCase();
+
+      if (!trimmed) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const matches = state.catalog
+        .filter(
+          (item) =>
+            item.name.toLowerCase().includes(trimmed) ||
+            item.sku.toLowerCase().includes(trimmed) ||
+            item.category.toLowerCase().includes(trimmed)
+        )
+        .slice(0, 6);
+
+      if (matches.length === 0) {
+        box.innerHTML = `
+          <div class="p-4 text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+            No wholesale SKUs matched "<strong>${escapeHtml(query)}</strong>". Try <em>Abaya</em>, <em>Hijab</em>, or <em>NA-ABY-101</em>.
+          </div>
+        `;
+        box.classList.remove('hidden');
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="py-1.5">
+          <div class="px-3.5 py-1 text-[10px] uppercase tracking-wider font-semibold text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+            Matching Wholesale SKUs (2,000+ Index)
+          </div>
+          ${matches.map((m) => {
+            const img = m.colors?.[0]?.image || '';
+            return `
+              <button
+                type="button"
+                role="option"
+                onclick="openProductDetail('${m.id}'); hideAllSearchDropdowns();"
+                class="w-full px-3.5 py-2 text-left flex items-center justify-between gap-3 hover:bg-atelier-surfaceLight dark:hover:bg-atelier-surfaceDark transition"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${img}" alt="" class="w-9 h-11 object-contain bg-white rounded border border-atelier-borderLight shrink-0" />
+                  <div class="truncate">
+                    <p class="text-xs font-medium truncate">${escapeHtml(m.name)}</p>
+                    <p class="text-[11px] text-atelier-inkMuted dark:text-atelier-inkDarkMuted">${escapeHtml(m.sku)} • MOQ ${m.moq} pcs</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-atelier-oxblood dark:text-atelier-oxbloodDark shrink-0">${formatUSD(m.basePrice)}/pc</span>
+              </button>
+            `;
+          }).join('')}
+          <button
+            type="button"
+            onclick="submitSearchQuery('${escapeHtml(query)}');"
+            class="w-full mt-1 px-3.5 py-2 text-center text-xs font-medium bg-atelier-surfaceLight dark:bg-atelier-surfaceDark text-atelier-oxblood dark:text-atelier-oxbloodDark hover:underline"
+          >
+            View all results in Wholesale Shop →
+          </button>
+        </div>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function hideAllSearchDropdowns() {
+      document.getElementById('header-search-results')?.classList.add('hidden');
+      document.getElementById('mobile-search-results')?.classList.add('hidden');
+    }
+
+    function submitSearchQuery(query) {
+      hideAllSearchDropdowns();
+      state.shopFilters.search = query || '';
+      state.shopFilters.page = 1;
+      navigateTo('shop');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#header-search-input') && !e.target.closest('#header-search-results')) {
+        document.getElementById('header-search-results')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#mobile-search-input') && !e.target.closest('#mobile-search-results')) {
+        document.getElementById('mobile-search-results')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#whatsapp-widget')) {
+        toggleWhatsAppPopover(false);
+      }
+    });
+
+    // ======================================================================
+    // 6. MULTI-PAGE ROUTER & NAVIGATION
+    // ======================================================================
+
+    function navigateTo(page, options = {}) {
+      state.currentPage = page;
+      if (options.category) {
+        state.selectedCategory = options.category;
+        state.shopFilters.category = options.category;
+        state.shopFilters.page = 1;
+      }
+      if (options.productId) {
+        state.selectedProductId = options.productId;
+      }
+
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      announceLive(`Navigated to ${page.replace('-', ' ')}`);
+    }
+
+    function openProductDetail(productId) {
+      navigateTo('pdp', { productId });
+    }
+
+    function openCategoryView(categoryName) {
+      state.selectedCategory = categoryName;
+      state.shopFilters.category = categoryName;
+      state.shopFilters.page = 1;
+      navigateTo('category', { category: categoryName });
+    }
+
+    function renderCurrentPage() {
+      syncChromeTextAndBadges();
+      const main = document.getElementById('main-content');
+      if (!main) return;
+
+      switch (state.currentPage) {
+        case 'home':
+          main.innerHTML = renderHomePage();
+          break;
+        case 'shop':
+        case 'category':
+          main.innerHTML = renderShopOrCategoryPage(state.currentPage === 'category');
+          break;
+        case 'pdp':
+          main.innerHTML = renderProductDetailPage(getProductById(state.selectedProductId));
+          initPdpState(getProductById(state.selectedProductId));
+          break;
+        case 'cart':
+          main.innerHTML = renderCartPage();
+          break;
+        case 'checkout':
+          main.innerHTML = renderCheckoutPage();
+          break;
+        case 'account':
+          main.innerHTML = renderAccountPage();
+          break;
+        case 'wishlist':
+          main.innerHTML = renderWishlistPage();
+          break;
+        case 'contact':
+          main.innerHTML = renderContactPage();
+          break;
+        case 'about':
+          main.innerHTML = renderAboutPage();
+          break;
+        case 'shipping-policy':
+          main.innerHTML = renderPolicyPage(
+            'International Shipping & Freight Policy',
+            'Air Express, Air Cargo, Sea LCL/FCL & DDP Customs Clearance',
+            [
+              '<strong>Worldwide Dispatch:</strong> We ship bulk cartons directly from our manufacturing & export hubs to retailers in North America, Europe, GCC/MENA, Southeast Asia, and Africa.',
+              '<strong>Shipping Methods:</strong> Express Air Courier (3–6 business days), Consolidated Air Freight (7–12 days), and Ocean Freight (22–38 days) with full commercial invoice, packing list, and certificate of origin.',
+              '<strong>Incoterms &amp; Duties:</strong> Orders can be fulfilled under EXW, CIF, or DDP (Delivered Duty Paid) depending on destination country and carton volume.',
+              '<strong>Carton Protection:</strong> Every wholesale garment is poly-bagged with size/color barcoding and packed inside double-wall moisture-resistant export cartons.',
+            ]
+          );
+          break;
+        case 'returns-policy':
+          main.innerHTML = renderPolicyPage(
+            'Wholesale Returns & Quality Control Policy',
+            'Pre-Shipment Inspection & Defect Claim Window',
+            [
+              '<strong>100% AQL Quality Inspection:</strong> Every wholesale batch undergoes stitching, seam-strength, colorfastness, and measurement checks prior to dispatch.',
+              '<strong>Defective or Short-Shipped Claims:</strong> Buyers may report manufacturing defects or quantity discrepancies within 10 business days of delivery with photo/video documentation and packing list reference.',
+              '<strong>Size-Assortment &amp; Custom OEM Orders:</strong> Because garments are cut/packed to buyer size matrices or custom fabric/design specifications, non-defective change-of-mind returns are not accepted.',
+              '<strong>Resolution:</strong> Approved claims receive credit notes toward future bulk orders, free replacement pieces in the next shipment, or partial invoice adjustment.',
+            ]
+          );
+          break;
+        case 'faq':
+          main.innerHTML = renderFaqPage();
+          break;
+        case 'privacy':
+          main.innerHTML = renderPolicyPage(
+            'Privacy Policy',
+            'How Noor Atelier Protects B2B Buyer & Company Records',
+            [
+              '<strong>Business Information Collected:</strong> We collect company names, buyer contacts, tax/VAT/EORI registration numbers, shipping addresses, and order histories strictly for wholesale fulfillment and account support.',
+              '<strong>No Resale of Buyer Lists:</strong> Noor Atelier never sells, rents, or brokers retail or wholesale buyer contact lists to third-party advertisers.',
+              '<strong>Data Retention &amp; Security:</strong> Order invoices and customs documentation are retained as required by international trade and tax regulations.',
+            ]
+          );
+          break;
+        case 'terms':
+          main.innerHTML = renderPolicyPage(
+            'Wholesale Terms of Service',
+            'Commercial B2B Terms for Bulk Orders',
+            [
+              '<strong>Trade-Only Storefront:</strong> Prices and MOQ rules apply to commercial buyers, boutiques, online modest stores, and verified distributors.',
+              '<strong>MOQ &amp; Add-On Pricing:</strong> Each product enforces its listed Minimum Order Quantity (MOQ) per bulk line item. Optional fabric, style, and design upgrades adjust the per-piece unit price transparently.',
+              '<strong>Payment &amp; Production Lead Times:</strong> In-stock wholesale orders dispatch within 2–4 business days after payment settlement; custom OEM or special dye/embroidery runs follow agreed production schedules.',
+            ]
+          );
+          break;
+        default:
+          main.innerHTML = renderHomePage();
+      }
+    }
+
+    // ======================================================================
+    // 7. HOME PAGE (EXACT 7-SECTION ORDER)
+    // ======================================================================
+    function renderHomePage() {
+      const featured = state.products.filter((p) => p.featured);
+      const arrivals = state.products.filter((p) => p.newArrival);
+
+      return `
+        <!-- 1. HERO BANNER (Text on One Side, Image Directly Opposite with Fallback) -->
+        <section aria-label="Wholesale Hero Banner" class="relative overflow-hidden border-b border-atelier-borderLight dark:border-atelier-borderDark bg-atelier-cream dark:bg-atelier-creamDark">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-16">
+            <div class="grid grid-cols-12 gap-3 sm:gap-8 lg:gap-12 items-center">
+              <!-- Text Column -->
+              <div class="col-span-7 sm:col-span-6 lg:col-span-6 space-y-2.5 sm:space-y-6 min-w-0">
+                <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-atelier-oxblood/10 dark:bg-atelier-oxbloodDark/20 border border-atelier-oxblood/20 dark:border-atelier-oxbloodDark/30 text-[9px] sm:text-xs tracking-wider uppercase text-atelier-oxblood dark:text-atelier-oxbloodDark font-medium">
+                  <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-atelier-oxblood dark:bg-atelier-oxbloodDark shrink-0"></span>
+                  <span class="truncate">2,000+ Wholesale SKUs • Factory Pricing</span>
+                </div>
+
+                <h1 class="font-display text-xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight text-atelier-ink dark:text-atelier-inkDark">
+                  Refined Modest Fashion, Built for Global Wholesale.
+                </h1>
+
+                <p class="hidden sm:block text-sm sm:text-base text-atelier-inkMuted dark:text-atelier-inkDarkMuted max-w-xl leading-relaxed">
+                  Source Abayas, Jalabiyas, Hijabs, Dresses, Prayer Wear, Sets, and Accessories. Choose real color stock swatches, customize fabric/style/design add-ons, and build exact S–XL size quantities with transparent MOQs.
+                </p>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-0.5 sm:pt-1">
+                  <button
+                    type="button"
+                    onclick="navigateTo('shop')"
+                    class="px-3 py-2 sm:px-6 sm:py-3.5 rounded-full bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark dark:hover:bg-atelier-oxbloodDarkHover text-white text-[11px] sm:text-sm font-medium tracking-wide shadow-elevated transition text-center"
+                  >
+                    Shop Wholesale Catalog
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openProductDetail('prod-abaya-01')"
+                    class="px-3 py-2 sm:px-5 sm:py-3.5 rounded-full bg-white dark:bg-atelier-surfaceDark hover:bg-atelier-surfaceLight dark:hover:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark text-atelier-ink dark:text-atelier-inkDark text-[11px] sm:text-sm font-medium transition text-center"
+                  >
+                    Test Live MOQ &amp; Pricing PDP
+                  </button>
+                </div>
+
+                <!-- Motion / Poster Preview Toggle -->
+                <div class="pt-0.5 sm:pt-1 flex flex-wrap items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                  <button
+                    type="button"
+                    onclick="toggleHeroMotion()"
+                    class="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-atelier-ink dark:hover:text-atelier-inkDark"
+                  >
+                    <span>${state.heroUseMotion ? 'Pause Motion' : 'Play Motion'}</span>
+                  </button>
+                  <span class="hidden sm:inline">•</span>
+                  <span class="hidden sm:inline">Mobile-optimized poster &amp; lazy media</span>
+                </div>
+              </div>
+
+              <!-- Image Column Directly Opposite Text -->
+              <div class="col-span-5 sm:col-span-6 lg:col-span-6 min-w-0">
+                <div class="rounded-xl sm:rounded-2xl bg-white border border-atelier-borderLight dark:border-atelier-borderDark p-2 sm:p-6 shadow-elevated overflow-hidden aspect-[3/4] sm:aspect-[4/5] flex items-center justify-center">
+                  <img
+                    src="https://i.pinimg.com/736x/70/fb/09/70fb0926f9e5ec74210032d594417655.jpg"
+                    alt="Noor Atelier wholesale modest fashion abaya showcase"
+                    loading="lazy"
+                    onerror="handleAbayaImageError(this, 'Noor Atelier Hero Abaya')"
+                    class="w-full h-full object-contain rounded-lg sm:rounded-xl ${state.heroUseMotion ? 'hero-motion-layer' : ''}"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. LARGE PROMOTIONAL IMAGE BANNER -->
+        <section aria-label="Seasonal Wholesale Promotion" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+          <div class="relative rounded-2xl overflow-hidden border border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-cardDark shadow-subtle">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-atelier-oxblood dark:text-atelier-oxbloodDark">
+                  Seasonal Capsule Allocation • Ready to Ship
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold leading-tight">
+                  Ramadan, Eid &amp; Resort Capsule — Factory Direct Runs
+                </h2>
+                <p class="text-sm sm:text-base text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+                  Lock in early wholesale allocation across Nidha, Crepe, and Silk Blend silhouettes. Mix sizes freely within each product’s MOQ and upgrade cuffs or trim without SKU explosion.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onclick="openCategoryView('Abayas')"
+                    class="px-5 py-2.5 rounded-lg bg-atelier-ink dark:bg-white text-white dark:text-atelier-ink text-xs sm:text-sm font-medium hover:opacity-90 transition"
+                  >
+                    Explore Abaya Capsule
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openCategoryView('Jalabiyas')"
+                    class="px-5 py-2.5 rounded-lg border border-atelier-borderLight dark:border-atelier-borderDark text-xs sm:text-sm font-medium hover:border-atelier-oxblood dark:hover:border-atelier-oxbloodDark transition"
+                  >
+                    Explore Jalabiyas
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-5 bg-white p-6 flex items-center justify-center">
+                <img
+                  src="https://placehold.co/640x480/FFFFFF/6E2630?text=SEASONAL+WHOLESALE%0ACAPSULE+2026%0AAbayas+%26+Jalabiyas"
+                  alt="Seasonal Wholesale Capsule Banner"
+                  loading="lazy"
+                  class="w-full max-h-80 object-contain rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CATEGORY TILES -->
+        <section aria-label="Wholesale Categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-atelier-oxblood dark:text-atelier-oxbloodDark font-semibold">Departments</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Shop by Category</h2>
+            </div>
+            <button type="button" onclick="navigateTo('shop')" class="text-xs sm:text-sm font-medium text-atelier-oxblood dark:text-atelier-oxbloodDark hover:underline">
+              View All 7 Categories →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5 sm:gap-4">
+            ${CATEGORIES.map((cat) => `
+              <button
+                type="button"
+                onclick="openCategoryView('${cat.id}')"
+                class="motion-card group text-left p-4 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark hover:border-atelier-oxblood dark:hover:border-atelier-oxbloodDark shadow-subtle flex flex-col justify-between"
+              >
+                <div>
+                  <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-atelier-surfaceLight dark:bg-atelier-surfaceDark text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                    ${cat.countLabel}
+                  </span>
+                  <h3 class="font-display text-xl font-semibold mt-3 group-hover:text-atelier-oxblood dark:group-hover:text-atelier-oxbloodDark transition">
+                    ${escapeHtml(cat.name)}
+                  </h3>
+                  <p class="text-[11px] text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1 line-clamp-2">
+                    ${escapeHtml(cat.desc)}
+                  </p>
+                </div>
+                <span class="mt-4 text-xs font-medium text-atelier-oxblood dark:text-atelier-oxbloodDark">
+                  Browse →
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 4. FEATURED PRODUCTS -->
+        <section aria-label="Featured Wholesale Products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-atelier-oxblood dark:text-atelier-oxbloodDark font-semibold">Buyer Favorites</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Featured Wholesale Styles</h2>
+            </div>
+            <button type="button" onclick="navigateTo('shop')" class="text-xs sm:text-sm font-medium text-atelier-oxblood dark:text-atelier-oxbloodDark hover:underline">
+              Shop Full Catalog →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${featured.map((prod) => renderProductCard(prod)).join('')}
+          </div>
+        </section>
+
+        <!-- 5. NEW ARRIVALS -->
+        <section aria-label="New Wholesale Arrivals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-atelier-oxblood dark:text-atelier-oxbloodDark font-semibold">Fresh From Production</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">New Arrivals</h2>
+            </div>
+            <button type="button" onclick="applyQuickFilter({ newArrivalOnly: true })" class="text-xs sm:text-sm font-medium text-atelier-oxblood dark:text-atelier-oxbloodDark hover:underline">
+              All New Arrivals →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${arrivals.map((prod) => renderProductCard(prod)).join('')}
+          </div>
+        </section>
+
+        <!-- 6. WHOLESALE BENEFITS SECTION -->
+        <section aria-label="Wholesale Benefits" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark p-6 sm:p-10 shadow-subtle">
+            <div class="max-w-2xl mb-8">
+              <p class="text-xs uppercase tracking-[0.2em] text-atelier-oxblood dark:text-atelier-oxbloodDark font-semibold">Why Partner With ${escapeHtml(state.brandName)}</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Engineered for Retail Margins &amp; Global Scale</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="p-5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight/70 dark:border-atelier-borderDark/70 space-y-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-atelier-oxblood/10 text-atelier-oxblood dark:text-atelier-oxbloodDark font-display text-lg font-semibold">01</span>
+                <h3 class="font-display text-xl font-semibold">Factory Prices</h3>
+                <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+                  Direct atelier-to-retailer pricing with transparent per-piece fabric, style, and embroidery add-ons.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight/70 dark:border-atelier-borderDark/70 space-y-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-atelier-oxblood/10 text-atelier-oxblood dark:text-atelier-oxbloodDark font-display text-lg font-semibold">02</span>
+                <h3 class="font-display text-xl font-semibold">Accessible MOQ Rules</h3>
+                <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+                  Clear product-level minimums (e.g. 5–12 pcs) with flexible size splits across S, M, L, and XL in one add-to-cart action.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight/70 dark:border-atelier-borderDark/70 space-y-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-atelier-oxblood/10 text-atelier-oxblood dark:text-atelier-oxbloodDark font-display text-lg font-semibold">03</span>
+                <h3 class="font-display text-xl font-semibold">Worldwide Shipping</h3>
+                <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+                  Fast air courier, consolidated air cargo, and ocean freight to 65+ countries with full export documentation.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight/70 dark:border-atelier-borderDark/70 space-y-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-atelier-oxblood/10 text-atelier-oxblood dark:text-atelier-oxbloodDark font-display text-lg font-semibold">04</span>
+                <h3 class="font-display text-xl font-semibold">Custom Designs &amp; OEM</h3>
+                <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+                  Private woven labels, custom dye lots, sleeve embroidery, and seasonal OEM production runs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. NEWSLETTER SIGNUP -->
+        <section aria-label="Wholesale Newsletter Signup" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="rounded-2xl bg-atelier-oxblood dark:bg-[#4A171F] text-white p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-xl space-y-1.5">
+              <p class="text-xs uppercase tracking-[0.2em] text-white/75 font-semibold">Wholesale Lookbooks &amp; Price Sheets</p>
+              <h2 class="font-display text-3xl font-semibold">Receive Weekly Stock Lists &amp; Capsule Drops</h2>
+              <p class="text-sm text-white/85">
+                Get early access to fresh fabric lots, seasonal wholesale linesheets, and bulk freight promotions.
+              </p>
+            </div>
+
+            <form onsubmit="handleNewsletterSubmit(event)" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="email"
+                required
+                placeholder="buyer@yourboutique.com"
+                aria-label="Business email for wholesale newsletter"
+                class="px-4 py-3 rounded-xl bg-white text-atelier-ink placeholder:text-atelier-inkMuted text-sm min-w-0 sm:w-72"
+              />
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-atelier-ink hover:bg-black text-white text-sm font-medium whitespace-nowrap transition"
+              >
+                Subscribe Trade List
+              </button>
+            </form>
+          </div>
+          <div id="newsletter-confirmation" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-emerald-900/10 border border-emerald-700/30 text-sm text-emerald-900 dark:text-emerald-300"></div>
+        </section>
+      `;
+    }
+
+    function toggleHeroMotion() {
+      state.heroUseMotion = !state.heroUseMotion;
+      renderCurrentPage();
+      showToast(state.heroUseMotion ? 'Hero motion preview enabled' : 'Hero static poster mode active');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input[type="email"]');
+      const email = input?.value || '';
+      const box = document.getElementById('newsletter-confirmation');
+      if (box) {
+        box.classList.remove('hidden');
+        box.textContent = `Confirmed: ${email} has been added to ${state.brandName} weekly wholesale linesheets & stock alerts.`;
+      }
+      if (input) input.value = '';
+      showToast('Subscribed to wholesale trade alerts');
+    }
+
+    function applyQuickFilter(partial) {
+      Object.assign(state.shopFilters, partial, { page: 1 });
+      navigateTo('shop');
+    }
+
+    /**
+     * Renders a crisp wholesale product card on a white product image surface.
+     */
+    function renderProductCard(product) {
+      const defaultColor = product.colors?.[0] || { name: 'Standard', hex: '#1C1917', stock: 100, image: '' };
+      const isWished = state.wishlist.includes(product.id);
+      const totalStock = (product.colors || []).reduce((acc, c) => acc + (c.stock || 0), 0);
+
+      return `
+        <article class="motion-card rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-subtle flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- White Product Surface -->
+            <div class="relative bg-white p-4 flex items-center justify-center aspect-[4/5] border-b border-atelier-borderLight/60 dark:border-atelier-borderDark/60">
+              <button
+                type="button"
+                onclick="openProductDetail('${product.id}')"
+                class="w-full h-full flex items-center justify-center focus:outline-none"
+                aria-label="Open product details for ${escapeHtml(product.name)}"
+              >
+                <img
+                  src="${defaultColor.image}"
+                  alt="${escapeHtml(product.name)} — ${escapeHtml(defaultColor.name)} Abaya"
+                  loading="lazy"
+                  onerror="handleAbayaImageError(this, '${escapeHtml(product.name)}')"
+                  class="w-full h-full object-contain"
+                />
+              </button>
+
+              <!-- Top Badges -->
+              <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-atelier-cream text-atelier-ink border border-atelier-borderLight">
+                  MOQ ${product.moq} pcs
+                </span>
+                ${product.newArrival ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-atelier-oxblood text-white">New</span>` : ''}
+              </div>
+
+              <!-- Wishlist Toggle -->
+              <button
+                type="button"
+                onclick="toggleWishlist('${product.id}')"
+                aria-label="${isWished ? 'Remove from wishlist' : 'Add to wishlist'} ${escapeHtml(product.name)}"
+                aria-pressed="${isWished}"
+                class="absolute top-3 right-3 p-2 rounded-full bg-white/95 border border-atelier-borderLight text-atelier-ink hover:text-atelier-oxblood transition shadow-xs"
+              >
+                <svg class="w-4 h-4 ${isWished ? 'fill-atelier-oxblood text-atelier-oxblood' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                <span>${escapeHtml(product.sku)}</span>
+                <span class="text-emerald-700 dark:text-emerald-400 font-medium">In Stock (${totalStock} pcs)</span>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold leading-snug">
+                <button type="button" onclick="openProductDetail('${product.id}')" class="text-left hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark transition">
+                  ${escapeHtml(product.name)}
+                </button>
+              </h3>
+
+              <!-- Real Color Swatches Preview -->
+              <div class="flex items-center gap-1.5 pt-0.5" aria-label="Available color variations">
+                ${(product.colors || []).map((c) => `
+                  <span
+                    title="${escapeHtml(c.name)} (${c.stock} pcs)"
+                    class="w-4 h-4 rounded-full border border-black/20 dark:border-white/25 inline-block"
+                    style="background-color: ${c.hex};"
+                  ></span>
+                `).join('')}
+                <span class="text-[11px] text-atelier-inkMuted dark:text-atelier-inkDarkMuted ml-1">${(product.colors || []).length} colors</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t border-atelier-borderLight/60 dark:border-atelier-borderDark/60 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted block">From</span>
+              <span class="text-base font-semibold text-atelier-ink dark:text-atelier-inkDark">${formatUSD(product.basePrice)}<span class="text-xs font-normal text-atelier-inkMuted dark:text-atelier-inkDarkMuted">/pc</span></span>
+            </div>
+            <button
+              type="button"
+              onclick="openProductDetail('${product.id}')"
+              class="px-3.5 py-2 rounded-lg bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark dark:hover:bg-atelier-oxbloodDarkHover text-white text-xs font-medium transition"
+            >
+              Configure Bulk
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // ======================================================================
+    // 8. SHOP & CATEGORY PAGE (FILTERS, SORT, SEARCH, PAGINATION / LOAD MORE)
+    // ======================================================================
+
+    function renderShopOrCategoryPage(isCategoryView) {
+      const f = state.shopFilters;
+      const activeCat = isCategoryView ? (state.selectedCategory || 'Abayas') : f.category;
+
+      const filtered = state.catalog.filter((item) => {
+        if (activeCat && activeCat !== 'All' && item.category !== activeCat) return false;
+        if (f.search.trim()) {
+          const q = f.search.trim().toLowerCase();
+          const hit =
+            item.name.toLowerCase().includes(q) ||
+            item.sku.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        if (item.basePrice > Number(f.maxPrice)) return false;
+        if (f.size !== 'All' && !(item.sizes || []).includes(f.size)) return false;
+        if (f.fabric !== 'All' && !(item.allowedFabrics || []).includes(f.fabric)) return false;
+        if (f.style !== 'All' && !(item.allowedStyles || []).includes(f.style)) return false;
+        if (f.design !== 'All' && !(item.allowedDesigns || []).includes(f.design)) return false;
+        if (f.colorHex !== 'All' && !(item.colors || []).some((c) => c.hex.toLowerCase() === f.colorHex.toLowerCase())) return false;
+        if (f.featuredOnly && !item.featured) return false;
+        if (f.newArrivalOnly && !item.newArrival) return false;
+        return true;
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        switch (f.sort) {
+          case 'price-asc':
+            return a.basePrice - b.basePrice;
+          case 'price-desc':
+            return b.basePrice - a.basePrice;
+          case 'moq-asc':
+            return a.moq - b.moq;
+          case 'name-asc':
+            return a.name.localeCompare(b.name);
+          default:
+            return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        }
+      });
+
+      const visibleCount = f.page * f.perPage;
+      const visibleItems = sorted.slice(0, visibleCount);
+      const hasMore = visibleCount < sorted.length;
+
+      const uniqueSwatches = [
+        { name: 'Midnight Onyx', hex: '#18181B' },
+        { name: 'Muted Oxblood', hex: '#6E2630' },
+        { name: 'Warm Sand', hex: '#C8B294' },
+        { name: 'Slate Sage', hex: '#5C6F68' },
+        { name: 'Espresso Bean', hex: '#3B2820' },
+        { name: 'Ivory Cream', hex: '#EFE9DC' },
+        { name: 'Navy Ink', hex: '#1E293B' },
+      ];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <!-- Breadcrumb & Heading -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-atelier-borderLight dark:border-atelier-borderDark">
+            <div>
+              <nav aria-label="Breadcrumb" class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+                <span class="mx-1.5">/</span>
+                <span>${isCategoryView ? `Category: ${escapeHtml(activeCat)}` : 'All Wholesale Products'}</span>
+              </nav>
+              <h1 class="font-display text-3xl sm:text-4xl font-semibold">
+                ${isCategoryView ? escapeHtml(activeCat) : 'Wholesale Catalog'}
+              </h1>
+              <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">
+                Showing <strong>${visibleItems.length}</strong> of <strong>${sorted.length}</strong> matching SKUs (from ${state.catalog.length.toLocaleString()} indexed wholesale styles)
+              </p>
+            </div>
+
+            <!-- Sort Selector -->
+            <div class="flex items-center gap-2">
+              <label for="shop-sort-select" class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Sort by:</label>
+              <select
+                id="shop-sort-select"
+                onchange="updateShopFilter('sort', this.value)"
+                class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark"
+              >
+                <option value="featured" ${f.sort === 'featured' ? 'selected' : ''}>Featured First</option>
+                <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Unit Price: Low to High</option>
+                <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>Unit Price: High to Low</option>
+                <option value="moq-asc" ${f.sort === 'moq-asc' ? 'selected' : ''}>Lowest MOQ First</option>
+                <option value="name-asc" ${f.sort === 'name-asc' ? 'selected' : ''}>Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Filter Sidebar -->
+            <aside aria-label="Wholesale catalog filters" class="lg:col-span-3 space-y-6">
+              <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-5 shadow-subtle">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display text-xl font-semibold">Filters</h2>
+                  <button type="button" onclick="resetShopFilters()" class="text-xs text-atelier-oxblood dark:text-atelier-oxbloodDark hover:underline">
+                    Reset All
+                  </button>
+                </div>
+
+                <!-- Keyword / SKU Search -->
+                <div>
+                  <label for="filter-search-input" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Search SKU / Style
+                  </label>
+                  <input
+                    id="filter-search-input"
+                    type="search"
+                    value="${escapeHtml(f.search)}"
+                    oninput="updateShopFilter('search', this.value)"
+                    placeholder="e.g. NA-ABY-101 or Abaya"
+                    class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  />
+                </div>
+
+                <!-- Category Filter -->
+                ${!isCategoryView ? `
+                  <div>
+                    <label for="filter-category-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                      Category
+                    </label>
+                    <select
+                      id="filter-category-select"
+                      onchange="updateShopFilter('category', this.value)"
+                      class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                    >
+                      <option value="All" ${f.category === 'All' ? 'selected' : ''}>All Categories</option>
+                      ${CATEGORIES.map((c) => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                    </select>
+                  </div>
+                ` : ''}
+
+                <!-- Price Range -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <label for="filter-price-range" class="font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                      Max Base Price
+                    </label>
+                    <span class="font-semibold text-atelier-oxblood dark:text-atelier-oxbloodDark">${formatUSD(f.maxPrice)}/pc</span>
+                  </div>
+                  <input
+                    id="filter-price-range"
+                    type="range"
+                    min="5"
+                    max="60"
+                    step="1"
+                    value="${f.maxPrice}"
+                    oninput="updateShopFilter('maxPrice', Number(this.value))"
+                    class="w-full accent-[#6E2630]"
+                  />
+                </div>
+
+                <!-- Real Color Swatches Filter -->
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-2">
+                    Color Swatches
+                  </span>
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onclick="updateShopFilter('colorHex', 'All')"
+                      class="px-2.5 py-1 rounded-full text-[11px] border ${f.colorHex === 'All' ? 'border-atelier-oxblood bg-atelier-oxblood text-white' : 'border-atelier-borderLight dark:border-atelier-borderDark'}"
+                    >
+                      All
+                    </button>
+                    ${uniqueSwatches.map((sw) => {
+                      const active = f.colorHex.toLowerCase() === sw.hex.toLowerCase();
+                      return `
+                        <button
+                          type="button"
+                          title="${escapeHtml(sw.name)}"
+                          aria-label="Filter by color ${escapeHtml(sw.name)}"
+                          onclick="updateShopFilter('colorHex', '${sw.hex}')"
+                          class="w-6 h-6 rounded-full border-2 transition ${active ? 'border-atelier-oxblood scale-110 ring-2 ring-atelier-oxblood/30' : 'border-black/20 dark:border-white/25'}"
+                          style="background-color: ${sw.hex};"
+                        ></button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Size Filter -->
+                <div>
+                  <label for="filter-size-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Size Availability
+                  </label>
+                  <select
+                    id="filter-size-select"
+                    onchange="updateShopFilter('size', this.value)"
+                    class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    <option value="All" ${f.size === 'All' ? 'selected' : ''}>Any Size</option>
+                    <option value="S" ${f.size === 'S' ? 'selected' : ''}>S</option>
+                    <option value="M" ${f.size === 'M' ? 'selected' : ''}>M</option>
+                    <option value="L" ${f.size === 'L' ? 'selected' : ''}>L</option>
+                    <option value="XL" ${f.size === 'XL' ? 'selected' : ''}>XL</option>
+                    <option value="One Size" ${f.size === 'One Size' ? 'selected' : ''}>One Size</option>
+                  </select>
+                </div>
+
+                <!-- Fabric, Style & Design Filters -->
+                <div>
+                  <label for="filter-fabric-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Fabric Option
+                  </label>
+                  <select
+                    id="filter-fabric-select"
+                    onchange="updateShopFilter('fabric', this.value)"
+                    class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    <option value="All">All Fabrics</option>
+                    ${Object.keys(state.fabricAddons).map((k) => `<option value="${k}" ${f.fabric === k ? 'selected' : ''}>${k}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filter-style-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Style Cut
+                  </label>
+                  <select
+                    id="filter-style-select"
+                    onchange="updateShopFilter('style', this.value)"
+                    class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    <option value="All">All Styles</option>
+                    ${Object.keys(state.styleAddons).map((k) => `<option value="${k}" ${f.style === k ? 'selected' : ''}>${k}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filter-design-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Design / Embellishment
+                  </label>
+                  <select
+                    id="filter-design-select"
+                    onchange="updateShopFilter('design', this.value)"
+                    class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    <option value="All">All Designs</option>
+                    ${Object.keys(state.designAddons).map((k) => `<option value="${k}" ${f.design === k ? 'selected' : ''}>${k}</option>`).join('')}
+                  </select>
+                </div>
+
+                <!-- Featured & New Arrivals Checkboxes -->
+                <div class="space-y-2 pt-1 border-t border-atelier-borderLight dark:border-atelier-borderDark text-xs">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" ${f.featuredOnly ? 'checked' : ''} onchange="updateShopFilter('featuredOnly', this.checked)" class="rounded accent-[#6E2630]" />
+                    <span>Featured Wholesale Styles Only</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" ${f.newArrivalOnly ? 'checked' : ''} onchange="updateShopFilter('newArrivalOnly', this.checked)" class="rounded accent-[#6E2630]" />
+                    <span>New Arrivals Only</span>
+                  </label>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="lg:col-span-9 space-y-8">
+              ${visibleItems.length === 0 ? `
+                <div class="p-10 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark text-center space-y-3">
+                  <h2 class="font-display text-2xl font-semibold">No Matching Wholesale SKUs</h2>
+                  <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Try broadening your price cap or resetting filter criteria.</p>
+                  <button type="button" onclick="resetShopFilters()" class="px-5 py-2.5 rounded-full bg-atelier-oxblood text-white text-xs font-medium">
+                    Reset Filters
+                  </button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                  ${visibleItems.map((item) => renderProductCard(item)).join('')}
+                </div>
+              `}
+
+              <!-- Load More / Pagination Controls -->
+              ${sorted.length > 0 ? `
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-atelier-borderLight dark:border-atelier-borderDark">
+                  <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                    Page ${f.page} • Showing ${visibleItems.length} of ${sorted.length} results
+                  </p>
+                  <div class="flex items-center gap-2.5">
+                    ${f.page > 1 ? `
+                      <button type="button" onclick="changeShopPage(${f.page - 1})" class="px-4 py-2 rounded-xl text-xs font-medium border border-atelier-borderLight dark:border-atelier-borderDark hover:bg-black/5 dark:hover:bg-white/5">
+                        Previous Page
+                      </button>
+                    ` : ''}
+                    ${hasMore ? `
+                      <button type="button" onclick="changeShopPage(${f.page + 1})" class="px-5 py-2.5 rounded-xl text-xs font-medium bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark text-white transition">
+                        Load More Wholesale SKUs (+${Math.min(f.perPage, sorted.length - visibleCount)})
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateShopFilter(key, value) {
+      const prevSearch = state.shopFilters.search;
+      state.shopFilters[key] = value;
+      state.shopFilters.page = 1;
+      renderCurrentPage();
+      if (key === 'search') {
+        const input = document.getElementById('filter-search-input');
+        if (input && prevSearch === value) input.focus();
+      }
+    }
+
+    function changeShopPage(nextPage) {
+      state.shopFilters.page = Math.max(1, nextPage);
+      renderCurrentPage();
+    }
+
+    function resetShopFilters() {
+      state.shopFilters = {
+        search: '',
+        category: state.currentPage === 'category' ? (state.selectedCategory || 'Abayas') : 'All',
+        maxPrice: 60,
+        size: 'All',
+        fabric: 'All',
+        style: 'All',
+        design: 'All',
+        colorHex: 'All',
+        featuredOnly: false,
+        newArrivalOnly: false,
+        sort: 'featured',
+        page: 1,
+        perPage: 12,
+      };
+      renderCurrentPage();
+    }
+
+    // ======================================================================
+    // 9. PRODUCT DETAIL PAGE (PDP) — CORE MOQ & DYNAMIC PRICING ENGINE
+    // ======================================================================
+    /**
+     * Key Architectural Rules Enforced Here:
+     * - Color is a REAL stock variation: updates gallery image, variant SKU, and stock count.
+     * - Fabric, Style, and Design are NON-stock add-on selectors with explicit per-piece price
+     *   adjustments (no SKU multiplication explosion).
+     * - Dynamic unit price updates immediately when Fabric, Style, or Design changes.
+     * - Size-wise quantity matrix (S, M, L, XL or product sizes) with +/- steppers & numeric input.
+     * - Live MOQ status message: e.g., "Minimum order quantity is 5 pieces. Please add 2 more."
+     * - "Add Bulk Order to Cart" stays disabled until total pieces >= product.moq.
+     */
+
+    let pdpRuntime = {
+      productId: null,
+      colorIndex: 0,
+      fabric: '',
+      style: '',
+      design: '',
+      quantities: {},
+      zoomed: false,
+      showSizeChart: false,
+    };
+
+    function initPdpState(product) {
+      const fabrics = product.allowedFabrics?.length ? product.allowedFabrics : Object.keys(state.fabricAddons);
+      const styles = product.allowedStyles?.length ? product.allowedStyles : Object.keys(state.styleAddons);
+      const designs = product.allowedDesigns?.length ? product.allowedDesigns : Object.keys(state.designAddons);
+
+      const initialQty = {};
+      (product.sizes || ['S', 'M', 'L', 'XL']).forEach((sz, idx) => {
+        // Pre-fill 1 piece on first size so buyers immediately see live MOQ feedback
+        initialQty[sz] = idx === 0 ? 1 : 0;
+      });
+
+      pdpRuntime = {
+        productId: product.id,
+        colorIndex: 0,
+        fabric: fabrics[0],
+        style: styles[0],
+        design: designs[0],
+        quantities: initialQty,
+        zoomed: false,
+        showSizeChart: false,
+      };
+      refreshPdpDynamicUI(product);
+    }
+
+    function renderProductDetailPage(product) {
+      const related = state.products.filter((p) => p.id !== product.id).slice(0, 4);
+      const fabrics = product.allowedFabrics?.length ? product.allowedFabrics : Object.keys(state.fabricAddons);
+      const styles = product.allowedStyles?.length ? product.allowedStyles : Object.keys(state.styleAddons);
+      const designs = product.allowedDesigns?.length ? product.allowedDesigns : Object.keys(state.designAddons);
+      const isWished = state.wishlist.includes(product.id);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-6">
+            <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+            <span class="mx-1.5">/</span>
+            <button type="button" onclick="openCategoryView('${escapeHtml(product.category)}')" class="hover:underline">${escapeHtml(product.category)}</button>
+            <span class="mx-1.5">/</span>
+            <span class="text-atelier-ink dark:text-atelier-inkDark font-medium">${escapeHtml(product.name)}</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <!-- LEFT COLUMN: WHITE GALLERY WITH ZOOM -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="relative rounded-2xl bg-white border border-atelier-borderLight dark:border-atelier-borderDark overflow-hidden aspect-[4/5] flex items-center justify-center p-6 shadow-subtle">
+                <img
+                  id="pdp-main-image"
+                  src="${escapeHtml(product.colors[0].image)}"
+                  alt="${escapeHtml(product.name)} — ${escapeHtml(product.colors[0].name)} Abaya"
+                  onerror="handleAbayaImageError(this, '${escapeHtml(product.name)}')"
+                  onclick="togglePdpZoom()"
+                  class="zoom-image w-full h-full object-contain cursor-zoom-in"
+                />
+
+                <button
+                  id="pdp-zoom-btn"
+                  type="button"
+                  onclick="togglePdpZoom()"
+                  aria-pressed="false"
+                  class="absolute bottom-4 right-4 px-3.5 py-2 rounded-full bg-atelier-ink/85 hover:bg-atelier-ink text-white text-xs font-medium backdrop-blur-xs transition"
+                >
+                  Zoom Image
+                </button>
+              </div>
+
+              <!-- Color Variant Thumbnail Strip -->
+              <div id="pdp-thumbnails" class="flex items-center gap-3 overflow-x-auto pb-1">
+                ${product.colors.map((c, idx) => `
+                  <button
+                    type="button"
+                    id="pdp-thumb-${idx}"
+                    onclick="selectPdpColor(${idx})"
+                    aria-label="Select color ${escapeHtml(c.name)}"
+                    class="w-16 h-20 rounded-xl bg-white p-1.5 border-2 shrink-0 transition ${idx === 0 ? 'border-atelier-oxblood' : 'border-atelier-borderLight'}"
+                  >
+                    <img src="${escapeHtml(c.image)}" alt="${escapeHtml(product.name)} ${escapeHtml(c.name)} Abaya thumbnail" onerror="handleAbayaImageError(this, '${escapeHtml(product.name)}')" class="w-full h-full object-contain" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: B2B CONFIGURATOR, DYNAMIC PRICING & SIZE MATRIX -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="space-y-2 border-b border-atelier-borderLight dark:border-atelier-borderDark pb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span id="pdp-sku-label" class="font-mono font-semibold text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                    SKU: ${escapeHtml(product.sku)}-${product.colors[0].name.slice(0, 3).toUpperCase()}
+                  </span>
+                  <span id="pdp-stock-badge" class="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+                    In Stock • ${product.colors[0].stock} pcs available
+                  </span>
+                </div>
+
+                <div class="flex items-start justify-between gap-3">
+                  <h1 class="font-display text-3xl sm:text-4xl font-semibold leading-tight">
+                    ${escapeHtml(product.name)}
+                  </h1>
+                  <button
+                    type="button"
+                    onclick="toggleWishlist('${product.id}')"
+                    aria-label="Toggle wishlist for ${escapeHtml(product.name)}"
+                    class="p-2.5 rounded-full border border-atelier-borderLight dark:border-atelier-borderDark hover:border-atelier-oxblood transition shrink-0"
+                  >
+                    <svg class="w-5 h-5 ${isWished ? 'fill-atelier-oxblood text-atelier-oxblood' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Dynamic Unit Price Readout -->
+                <div class="pt-2 flex flex-wrap items-baseline justify-between gap-3">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted block">Dynamic Wholesale Unit Price</span>
+                    <div class="flex items-baseline gap-2">
+                      <span id="pdp-unit-price" class="font-display text-3xl sm:text-4xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">
+                        ${formatUSD(product.basePrice)}
+                      </span>
+                      <span class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">/ piece</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="togglePdpSizeChart()"
+                    class="text-xs font-medium underline underline-offset-4 text-atelier-ink dark:text-atelier-inkDark hover:text-atelier-oxblood dark:hover:text-atelier-oxbloodDark"
+                  >
+                    Wholesale Size Chart &amp; Specs
+                  </button>
+                </div>
+
+                <p id="pdp-price-formula" class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted"></p>
+              </div>
+
+              <!-- Expandable Size Chart Drawer/Box -->
+              <div id="pdp-size-chart-box" class="hidden p-4 rounded-xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark text-xs space-y-2">
+                <div class="flex items-center justify-between font-semibold">
+                  <span>Standard Garment Measurements (cm)</span>
+                  <button type="button" onclick="togglePdpSizeChart()" class="text-atelier-oxblood dark:text-atelier-oxbloodDark">Hide</button>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-atelier-borderLight dark:border-atelier-borderDark">
+                        <th class="py-1.5 pr-3">Size</th>
+                        <th class="py-1.5 pr-3">Chest / Bust</th>
+                        <th class="py-1.5 pr-3">Length</th>
+                        <th class="py-1.5">Sleeve</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-atelier-borderLight/50 dark:divide-atelier-borderDark/50">
+                      <tr><td class="py-1.5 font-medium">S</td><td>106 cm</td><td>137 cm</td><td>58 cm</td></tr>
+                      <tr><td class="py-1.5 font-medium">M</td><td>112 cm</td><td>142 cm</td><td>59 cm</td></tr>
+                      <tr><td class="py-1.5 font-medium">L</td><td>118 cm</td><td>147 cm</td><td>60 cm</td></tr>
+                      <tr><td class="py-1.5 font-medium">XL</td><td>126 cm</td><td>152 cm</td><td>61 cm</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 1. COLOR (REAL STOCK VARIATION — SWATCHES) -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                    Color (Stock Variation): <strong id="pdp-selected-color-name" class="text-atelier-ink dark:text-atelier-inkDark">${escapeHtml(product.colors[0].name)}</strong>
+                  </span>
+                  <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Changes photo &amp; stock</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5" role="radiogroup" aria-label="Select garment color">
+                  ${product.colors.map((c, idx) => `
+                    <button
+                      type="button"
+                      id="pdp-swatch-${idx}"
+                      role="radio"
+                      aria-checked="${idx === 0}"
+                      aria-label="${escapeHtml(c.name)}"
+                      onclick="selectPdpColor(${idx})"
+                      class="group flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition ${idx === 0 ? 'border-atelier-oxblood bg-atelier-oxblood/10 dark:bg-atelier-oxbloodDark/20 text-atelier-oxblood dark:text-atelier-oxbloodDark' : 'border-atelier-borderLight dark:border-atelier-borderDark bg-white dark:bg-atelier-cardDark'}"
+                    >
+                      <span class="w-4 h-4 rounded-full border border-black/20 shrink-0" style="background-color: ${c.hex};"></span>
+                      <span>${escapeHtml(c.name)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 2. FABRIC, STYLE & DESIGN (NON-STOCK ADD-ON SELECTORS) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                <!-- Fabric Selector -->
+                <div>
+                  <label for="pdp-fabric-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Fabric Add-On
+                  </label>
+                  <select
+                    id="pdp-fabric-select"
+                    onchange="selectPdpAddon('fabric', this.value)"
+                    class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    ${fabrics.map((fName) => {
+                      const adj = Number(state.fabricAddons[fName] ?? 0);
+                      const adjTxt = adj > 0 ? ` (+${formatUSD(adj)})` : ' (Included)';
+                      return `<option value="${escapeHtml(fName)}">${escapeHtml(fName)}${adjTxt}</option>`;
+                    }).join('')}
+                  </select>
+                </div>
+
+                <!-- Style Selector -->
+                <div>
+                  <label for="pdp-style-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Style Cut
+                  </label>
+                  <select
+                    id="pdp-style-select"
+                    onchange="selectPdpAddon('style', this.value)"
+                    class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    ${styles.map((sName) => {
+                      const adj = Number(state.styleAddons[sName] ?? 0);
+                      const adjTxt = adj > 0 ? ` (+${formatUSD(adj)})` : ' (Included)';
+                      return `<option value="${escapeHtml(sName)}">${escapeHtml(sName)}${adjTxt}</option>`;
+                    }).join('')}
+                  </select>
+                </div>
+
+                <!-- Design Selector -->
+                <div>
+                  <label for="pdp-design-select" class="block text-xs font-semibold uppercase tracking-wider text-atelier-inkMuted dark:text-atelier-inkDarkMuted mb-1.5">
+                    Design / Trim
+                  </label>
+                  <select
+                    id="pdp-design-select"
+                    onchange="selectPdpAddon('design', this.value)"
+                    class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark"
+                  >
+                    ${designs.map((dName) => {
+                      const adj = Number(state.designAddons[dName] ?? 0);
+                      const adjTxt = adj > 0 ? ` (+${formatUSD(adj)})` : ' (Included)';
+                      return `<option value="${escapeHtml(dName)}">${escapeHtml(dName)}${adjTxt}</option>`;
+                    }).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3. SIZE-WISE QUANTITY MATRIX (+/- STEPPERS & NUMERIC INPUT) -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-4 shadow-subtle">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="font-display text-xl font-semibold">Size-Wise Bulk Quantity Matrix</h2>
+                    <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Enter quantities per size — all sizes add in one bulk action.</p>
+                  </div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-atelier-surfaceLight dark:bg-atelier-surfaceDark">
+                    MOQ: ${product.moq} pcs
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  ${(product.sizes || ['S', 'M', 'L', 'XL']).map((sz, idx) => {
+                    const initVal = idx === 0 ? 1 : 0;
+                    return `
+                      <div class="p-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark flex flex-col items-center gap-1.5">
+                        <label for="pdp-qty-${escapeHtml(sz)}" class="text-xs font-bold tracking-wider">${escapeHtml(sz)}</label>
+                        <div class="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onclick="stepPdpSize('${escapeHtml(sz)}', -1)"
+                            aria-label="Decrease quantity for size ${escapeHtml(sz)}"
+                            class="w-7 h-7 rounded-lg bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark font-semibold text-sm hover:border-atelier-oxblood transition"
+                          >−</button>
+                          <input
+                            id="pdp-qty-${escapeHtml(sz)}"
+                            type="number"
+                            min="0"
+                            max="9999"
+                            value="${initVal}"
+                            aria-label="Quantity for size ${escapeHtml(sz)}"
+                            oninput="setPdpSizeInput('${escapeHtml(sz)}', this.value)"
+                            class="w-12 text-center py-1 rounded-lg bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark text-xs sm:text-sm font-semibold"
+                          />
+                          <button
+                            type="button"
+                            onclick="stepPdpSize('${escapeHtml(sz)}', 1)"
+                            aria-label="Increase quantity for size ${escapeHtml(sz)}"
+                            class="w-7 h-7 rounded-lg bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark font-semibold text-sm hover:border-atelier-oxblood transition"
+                          >+</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Live Totals & MOQ Enforcement Banner -->
+                <div class="pt-2 border-t border-atelier-borderLight dark:border-atelier-borderDark space-y-3">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Total Bulk Pieces:</span>
+                    <strong id="pdp-total-pcs" class="text-base">1 piece</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Estimated Line Total:</span>
+                    <strong id="pdp-line-total" class="font-display text-2xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">$20.00</strong>
+                  </div>
+
+                  <!-- Live MOQ Status Message -->
+                  <div
+                    id="pdp-moq-banner"
+                    role="status"
+                    aria-live="polite"
+                    class="p-3 rounded-xl text-xs font-medium border transition"
+                  ></div>
+
+                  <!-- Add Bulk Order to Cart Button (Disabled until MOQ met) -->
+                  <button
+                    id="pdp-add-to-cart-btn"
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    onclick="addConfiguredBulkToCart()"
+                    class="w-full py-3.5 px-6 rounded-xl bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark dark:hover:bg-atelier-oxbloodDarkHover text-white text-sm font-semibold tracking-wide shadow-subtle disabled:opacity-45 disabled:cursor-not-allowed transition"
+                  >
+                    Add Bulk Order to Cart
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product Description -->
+              <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+                ${escapeHtml(product.description)}
+              </p>
+            </div>
+          </div>
+
+          <!-- RELATED PRODUCTS -->
+          <section aria-label="Related Wholesale Products" class="mt-16 pt-10 border-t border-atelier-borderLight dark:border-atelier-borderDark">
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-6">Related Wholesale Styles</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${related.map((r) => renderProductCard(r)).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function selectPdpColor(idx) {
+      const product = getProductById(pdpRuntime.productId);
+      if (!product || !product.colors[idx]) return;
+      pdpRuntime.colorIndex = idx;
+      pdpRuntime.zoomed = false;
+      refreshPdpDynamicUI(product);
+    }
+
+    function selectPdpAddon(type, value) {
+      const product = getProductById(pdpRuntime.productId);
+      if (type === 'fabric') pdpRuntime.fabric = value;
+      if (type === 'style') pdpRuntime.style = value;
+      if (type === 'design') pdpRuntime.design = value;
+      refreshPdpDynamicUI(product);
+    }
+
+    function stepPdpSize(size, delta) {
+      const product = getProductById(pdpRuntime.productId);
+      const current = Number(pdpRuntime.quantities[size] || 0);
+      const next = Math.max(0, Math.min(9999, current + delta));
+      pdpRuntime.quantities[size] = next;
+      const input = document.getElementById(`pdp-qty-${size}`);
+      if (input) input.value = String(next);
+      refreshPdpDynamicUI(product);
+    }
+
+    function setPdpSizeInput(size, rawVal) {
+      const product = getProductById(pdpRuntime.productId);
+      const parsed = Math.max(0, Math.min(9999, parseInt(rawVal, 10) || 0));
+      pdpRuntime.quantities[size] = parsed;
+      refreshPdpDynamicUI(product);
+    }
+
+    function togglePdpZoom() {
+      pdpRuntime.zoomed = !pdpRuntime.zoomed;
+      const img = document.getElementById('pdp-main-image');
+      const btn = document.getElementById('pdp-zoom-btn');
+      if (img) img.classList.toggle('is-zoomed', pdpRuntime.zoomed);
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(pdpRuntime.zoomed));
+        btn.textContent = pdpRuntime.zoomed ? 'Reset Zoom' : 'Zoom Image';
+      }
+    }
+
+    function togglePdpSizeChart() {
+      pdpRuntime.showSizeChart = !pdpRuntime.showSizeChart;
+      const box = document.getElementById('pdp-size-chart-box');
+      if (box) box.classList.toggle('hidden', !pdpRuntime.showSizeChart);
+    }
+
+    function refreshPdpDynamicUI(product) {
+      const colorObj = product.colors[pdpRuntime.colorIndex] || product.colors[0];
+      const unitPrice = calculateDynamicUnitPrice(product, pdpRuntime.fabric, pdpRuntime.style, pdpRuntime.design);
+      const totalPcs = sumQuantities(pdpRuntime.quantities);
+      const lineTotal = Number((totalPcs * unitPrice).toFixed(2));
+      const moqMet = totalPcs >= Number(product.moq);
+      const remaining = Math.max(0, Number(product.moq) - totalPcs);
+
+      // Update gallery image & zoom state
+      const imgEl = document.getElementById('pdp-main-image');
+      if (imgEl) {
+        imgEl.dataset.fallbackApplied = 'false';
+        imgEl.src = colorObj.image;
+        imgEl.alt = `${product.name} — ${colorObj.name} Abaya`;
+        imgEl.classList.toggle('is-zoomed', pdpRuntime.zoomed);
+      }
+
+      // Update thumbnails & color swatches
+      product.colors.forEach((_, idx) => {
+        const thumb = document.getElementById(`pdp-thumb-${idx}`);
+        const swatch = document.getElementById(`pdp-swatch-${idx}`);
+        const active = idx === pdpRuntime.colorIndex;
+        if (thumb) {
+          thumb.classList.toggle('border-atelier-oxblood', active);
+          thumb.classList.toggle('border-atelier-borderLight', !active);
+        }
+        if (swatch) {
+          swatch.setAttribute('aria-checked', String(active));
+          swatch.classList.toggle('border-atelier-oxblood', active);
+          swatch.classList.toggle('bg-atelier-oxblood/10', active);
+        }
+      });
+
+      const colorNameEl = document.getElementById('pdp-selected-color-name');
+      if (colorNameEl) colorNameEl.textContent = colorObj.name;
+
+      const skuEl = document.getElementById('pdp-sku-label');
+      if (skuEl) skuEl.textContent = `SKU: ${product.sku}-${colorObj.name.slice(0, 3).toUpperCase()}`;
+
+      const stockEl = document.getElementById('pdp-stock-badge');
+      if (stockEl) stockEl.textContent = `In Stock • ${colorObj.stock} pcs available`;
+
+      const priceEl = document.getElementById('pdp-unit-price');
+      if (priceEl) priceEl.textContent = formatUSD(unitPrice);
+
+      const fAdd = Number(state.fabricAddons[pdpRuntime.fabric] ?? 0);
+      const sAdd = Number(state.styleAddons[pdpRuntime.style] ?? 0);
+      const dAdd = Number(state.designAddons[pdpRuntime.design] ?? 0);
+      const formulaEl = document.getElementById('pdp-price-formula');
+      if (formulaEl) {
+        formulaEl.textContent = `Base ${formatUSD(product.basePrice)} + ${pdpRuntime.fabric} (+${formatUSD(fAdd)}) + ${pdpRuntime.style} (+${formatUSD(sAdd)}) + ${pdpRuntime.design} (+${formatUSD(dAdd)})`;
+      }
+
+      const totalPcsEl = document.getElementById('pdp-total-pcs');
+      if (totalPcsEl) totalPcsEl.textContent = `${totalPcs} ${totalPcs === 1 ? 'piece' : 'pieces'}`;
+
+      const lineTotalEl = document.getElementById('pdp-line-total');
+      if (lineTotalEl) lineTotalEl.textContent = formatUSD(lineTotal);
+
+      const bannerEl = document.getElementById('pdp-moq-banner');
+      const addBtn = document.getElementById('pdp-add-to-cart-btn');
+
+      if (bannerEl) {
+        if (moqMet) {
+          bannerEl.className = 'p-3 rounded-xl text-xs font-medium border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200';
+          bannerEl.textContent = `MOQ requirement met (${totalPcs} / ${product.moq} pieces minimum). Ready to add bulk order.`;
+        } else {
+          bannerEl.className = 'p-3 rounded-xl text-xs font-medium border bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-200';
+          bannerEl.textContent = `Minimum order quantity is ${product.moq} pieces. Please add ${remaining} more.`;
+        }
+      }
+
+      if (addBtn) {
+        addBtn.disabled = !moqMet;
+        addBtn.setAttribute('aria-disabled', String(!moqMet));
+      }
+    }
+
+    function addConfiguredBulkToCart() {
+      const product = getProductById(pdpRuntime.productId);
+      const totalPcs = sumQuantities(pdpRuntime.quantities);
+      if (totalPcs < Number(product.moq)) {
+        const diff = Number(product.moq) - totalPcs;
+        showToast(`Minimum order quantity is ${product.moq} pieces. Please add ${diff} more.`);
+        return;
+      }
+
+      const colorObj = product.colors[pdpRuntime.colorIndex] || product.colors[0];
+      const unitPrice = calculateDynamicUnitPrice(product, pdpRuntime.fabric, pdpRuntime.style, pdpRuntime.design);
+
+      // Clean size quantities (> 0)
+      const cleanQty = {};
+      Object.entries(pdpRuntime.quantities).forEach(([sz, q]) => {
+        const num = parseInt(q, 10) || 0;
+        if (num > 0) cleanQty[sz] = num;
+      });
+
+      state.cart.push({
+        lineId: `line-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        productId: product.id,
+        sku: product.sku,
+        name: product.name,
+        colorName: colorObj.name,
+        colorHex: colorObj.hex,
+        image: colorObj.image,
+        fabric: pdpRuntime.fabric,
+        style: pdpRuntime.style,
+        design: pdpRuntime.design,
+        unitPrice,
+        moq: Number(product.moq),
+        quantities: cleanQty,
+      });
+
+      syncChromeTextAndBadges();
+      showToast(`Added ${totalPcs} pcs (${formatUSD(totalPcs * unitPrice)}) of ${product.name} to bulk cart.`);
+    }
+
+    // ======================================================================
+    // 10. CART, CHECKOUT, WISHLIST, ACCOUNT & INFORMATION PAGES
+    // ======================================================================
+
+    function renderCartPage() {
+      const country = getSelectedCountry();
+      const totalPcs = getTotalCartPieces();
+      const subtotal = getCartSubtotal();
+      const estFreight = Number((totalPcs * country.shippingRatePerPc).toFixed(2));
+      const grandTotal = Number((subtotal + estFreight).toFixed(2));
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-atelier-borderLight dark:border-atelier-borderDark">
+            <div>
+              <h1 class="font-display text-3xl sm:text-4xl font-semibold">Wholesale Bulk Cart</h1>
+              <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">
+                Review size breakdowns, fabric/style/design add-ons, and freight estimates for ${country.flag} ${country.name}.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('shop')" class="text-xs sm:text-sm font-medium text-atelier-oxblood dark:text-atelier-oxbloodDark hover:underline">
+              + Add More Wholesale Items
+            </button>
+          </div>
+
+          ${state.cart.length === 0 ? `
+            <div class="mt-10 p-10 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark text-center space-y-4">
+              <h2 class="font-display text-2xl font-semibold">Your Bulk Cart Is Currently Empty</h2>
+              <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Select a product and meet its minimum order quantity (MOQ) to add a bulk line item.</p>
+              <button type="button" onclick="navigateTo('shop')" class="px-6 py-3 rounded-full bg-atelier-oxblood text-white text-sm font-medium">
+                Browse Wholesale Catalog
+              </button>
+            </div>
+          ` : `
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-8 space-y-4">
+                ${state.cart.map((item) => {
+                  const pcs = sumQuantities(item.quantities);
+                  const lineSub = pcs * item.unitPrice;
+                  const breakdownStr = Object.entries(item.quantities)
+                    .filter(([, q]) => q > 0)
+                    .map(([sz, q]) => `${sz}:${q}`)
+                    .join(' • ');
+
+                  return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-subtle flex flex-col sm:flex-row gap-4">
+                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-24 h-28 object-contain bg-white rounded-xl border border-atelier-borderLight shrink-0 mx-auto sm:mx-0" />
+                      <div class="flex-1 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                          <div>
+                            <span class="text-[11px] font-mono text-atelier-inkMuted dark:text-atelier-inkDarkMuted">${escapeHtml(item.sku)}</span>
+                            <h2 class="font-display text-xl font-semibold">${escapeHtml(item.name)}</h2>
+                          </div>
+                          <button type="button" onclick="removeCartLine('${item.lineId}')" class="text-xs text-atelier-inkMuted hover:text-red-700 underline">
+                            Remove
+                          </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">
+                            <span class="w-3 h-3 rounded-full border border-black/20" style="background-color:${item.colorHex};"></span>
+                            ${escapeHtml(item.colorName)}
+                          </span>
+                          <span class="px-2.5 py-0.5 rounded-full bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">${escapeHtml(item.fabric)}</span>
+                          <span class="px-2.5 py-0.5 rounded-full bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">${escapeHtml(item.style)}</span>
+                          <span class="px-2.5 py-0.5 rounded-full bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">${escapeHtml(item.design)}</span>
+                        </div>
+
+                        <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                          <strong>Size Breakdown:</strong> ${escapeHtml(breakdownStr || 'None')}
+                        </p>
+
+                        <div class="pt-2 border-t border-atelier-borderLight/70 dark:border-atelier-borderDark/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                          <span><strong>${pcs} pcs</strong> × ${formatUSD(item.unitPrice)}/pc <span class="text-xs text-emerald-700 dark:text-emerald-400">(MOQ ${item.moq} met)</span></span>
+                          <strong class="font-display text-xl text-atelier-oxblood dark:text-atelier-oxbloodDark">${formatUSD(lineSub)}</strong>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Order Summary Box -->
+              <div class="lg:col-span-4">
+                <div class="p-6 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark shadow-subtle space-y-4 sticky top-28">
+                  <h2 class="font-display text-2xl font-semibold">Wholesale Summary</h2>
+                  <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                      <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Total Bulk Pieces</span>
+                      <span class="font-semibold">${totalPcs} pcs</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Garments Subtotal</span>
+                      <span class="font-semibold">${formatUSD(subtotal)}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Est. Air Freight (${country.flag} ${country.code})</span>
+                      <span class="font-semibold">${formatUSD(estFreight)}</span>
+                    </div>
+                    <div class="pt-3 border-t border-atelier-borderLight dark:border-atelier-borderDark flex justify-between items-baseline">
+                      <span class="font-semibold">Estimated Total</span>
+                      <span class="font-display text-2xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">${formatUSD(grandTotal)}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="navigateTo('checkout')"
+                    class="w-full py-3.5 px-5 rounded-xl bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark text-white text-sm font-semibold transition"
+                  >
+                    Proceed to Wholesale Checkout
+                  </button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function removeCartLine(lineId) {
+      state.cart = state.cart.filter((i) => i.lineId !== lineId);
+      renderCurrentPage();
+      showToast('Removed bulk line item from cart');
+    }
+
+    function renderCheckoutPage() {
+      const country = getSelectedCountry();
+      const totalPcs = getTotalCartPieces();
+      const subtotal = getCartSubtotal();
+      const estFreight = Number((totalPcs * country.shippingRatePerPc).toFixed(2));
+      const grandTotal = Number((subtotal + estFreight).toFixed(2));
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold pb-4 border-b border-atelier-borderLight dark:border-atelier-borderDark">
+            Wholesale Order Checkout
+          </h1>
+
+          <form onsubmit="submitWholesaleOrder(event)" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="p-6 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-4">
+                <h2 class="font-display text-2xl font-semibold">Buyer &amp; Company Details</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Company / Boutique Name *</label>
+                    <input type="text" required placeholder="Al-Fajr Modest Retail LLC" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Buyer Contact Name *</label>
+                    <input type="text" required placeholder="Tariq Mansour" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Business Email *</label>
+                    <input type="email" required placeholder="purchasing@alfajr-retail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Phone / WhatsApp (${country.dial}) *</label>
+                    <input type="tel" required placeholder="${country.dial} 55 019 2834" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+                  </div>
+                </div>
+
+                <div class="text-sm">
+                  <label class="block text-xs font-medium mb-1">Warehouse / Delivery Address (${country.flag} ${country.name}) *</label>
+                  <input type="text" required placeholder="Unit 14, Trade Logistics Park, City, Postal Code" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <label class="block text-xs font-medium mb-1">International Shipping Method</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">
+                      <option>Express Air Courier (3–6 Days)</option>
+                      <option>Consolidated Air Cargo (7–12 Days)</option>
+                      <option>Ocean Freight LCL/FCL (25–35 Days)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">B2B Payment Settlement</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">
+                      <option>Telegraphic Transfer (Wire / SWIFT)</option>
+                      <option>Corporate Card / B2B Gateway</option>
+                      <option>Letter of Credit (L/C — Orders $5,000+)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="p-6 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-4">
+                <h2 class="font-display text-2xl font-semibold">Proforma Order Total</h2>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between">
+                    <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Bulk Lines</span>
+                    <span>${state.cart.length}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Total Pieces</span>
+                    <span>${totalPcs} pcs</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Subtotal</span>
+                    <span>${formatUSD(subtotal)}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Freight Estimate</span>
+                    <span>${formatUSD(estFreight)}</span>
+                  </div>
+                  <div class="pt-3 border-t border-atelier-borderLight dark:border-atelier-borderDark flex justify-between items-baseline">
+                    <span class="font-semibold">Total Due</span>
+                    <span class="font-display text-2xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">${formatUSD(grandTotal)}</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-atelier-oxblood hover:bg-atelier-oxbloodHover dark:bg-atelier-oxbloodDark text-white text-sm font-semibold transition">
+                  Submit Wholesale Purchase Order
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div id="checkout-confirmation-box" class="hidden mt-8 p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 space-y-2"></div>
+        </div>
+      `;
+    }
+
+    function submitWholesaleOrder(e) {
+      e.preventDefault();
+      const poRef = `PO-NA-${Math.floor(100000 + Math.random() * 900000)}`;
+      const box = document.getElementById('checkout-confirmation-box');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <h2 class="font-display text-2xl font-semibold text-emerald-900 dark:text-emerald-200">Wholesale Purchase Order Logged — ${poRef}</h2>
+          <p class="text-sm text-emerald-900/85 dark:text-emerald-200/85">
+            Your proforma allocation (${getTotalCartPieces()} pieces) has been queued for warehouse packing list verification. A trade specialist will send dispatch details shortly.
+          </p>
+        `;
+      }
+      state.cart = [];
+      syncChromeTextAndBadges();
+      showToast(`Wholesale order ${poRef} submitted`);
+    }
+
+    function renderWishlistPage() {
+      const wishedProducts = state.wishlist.map((id) => getProductById(id));
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold pb-4 border-b border-atelier-borderLight dark:border-atelier-borderDark">
+            Saved Wholesale Wishlist (${wishedProducts.length})
+          </h1>
+          ${wishedProducts.length === 0 ? `
+            <div class="mt-8 p-10 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark text-center space-y-3">
+              <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">No styles saved to your wholesale wishlist yet.</p>
+              <button type="button" onclick="navigateTo('shop')" class="px-5 py-2.5 rounded-full bg-atelier-oxblood text-white text-xs font-medium">Explore Catalog</button>
+            </div>
+          ` : `
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${wishedProducts.map((p) => renderProductCard(p)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from wholesale wishlist');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to wholesale wishlist');
+      }
+      syncChromeTextAndBadges();
+      if (state.currentPage === 'wishlist' || state.currentPage === 'home' || state.currentPage === 'shop' || state.currentPage === 'category') {
+        renderCurrentPage();
+      }
+    }
+
+    function renderAccountPage() {
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-atelier-borderLight dark:border-atelier-borderDark">
+            <div>
+              <h1 class="font-display text-3xl sm:text-4xl font-semibold">Buyer Account Portal</h1>
+              <p class="text-xs sm:text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Al-Fajr Modest Retail LLC • Approved B2B Tier: Gold Partner</p>
+            </div>
+            <button type="button" onclick="navigateTo('shop')" class="px-4 py-2 rounded-xl bg-atelier-oxblood text-white text-xs font-medium">
+              New Bulk Reorder
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-1">
+              <span class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Active Credit / Trade Terms</span>
+              <p class="font-display text-2xl font-semibold">Net-30 Approved</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-1">
+              <span class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">YTD Wholesale Volume</span>
+              <p class="font-display text-2xl font-semibold">1,420 Pieces</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-1">
+              <span class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted">Assigned Export Coordinator</span>
+              <p class="font-display text-2xl font-semibold">Nadia Al-Mansoor</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-4">
+            <h2 class="font-display text-2xl font-semibold">Recent Wholesale Purchase Orders</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-atelier-borderLight dark:border-atelier-borderDark text-atelier-inkMuted dark:text-atelier-inkDarkMuted">
+                    <th class="py-2.5 pr-4">PO Number</th>
+                    <th class="py-2.5 pr-4">Date</th>
+                    <th class="py-2.5 pr-4">Pieces</th>
+                    <th class="py-2.5 pr-4">Total</th>
+                    <th class="py-2.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-atelier-borderLight/60 dark:divide-atelier-borderDark/60">
+                  <tr>
+                    <td class="py-3 font-mono">PO-NA-884120</td>
+                    <td class="py-3">Nov 18, 2026</td>
+                    <td class="py-3">185 pcs</td>
+                    <td class="py-3 font-semibold">$3,890.00</td>
+                    <td class="py-3"><span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">Delivered via Air</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 font-mono">PO-NA-879304</td>
+                    <td class="py-3">Oct 04, 2026</td>
+                    <td class="py-3">240 pcs</td>
+                    <td class="py-3 font-semibold">$4,720.00</td>
+                    <td class="py-3"><span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">Completed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+          <div>
+            <h1 class="font-display text-3xl sm:text-4xl font-semibold">Contact Wholesale Trade Team</h1>
+            <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">
+              Request bulk linesheets, custom OEM quotes, or dedicated shipping assistance.
+            </p>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-4 shadow-subtle">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="block text-xs font-medium mb-1">Your Name *</label>
+                <input type="text" required placeholder="Layla Hassan" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Work Email *</label>
+                <input type="email" required placeholder="layla@modestboutique.example" class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+              </div>
+            </div>
+            <div class="text-sm">
+              <label class="block text-xs font-medium mb-1">Inquiry Topic</label>
+              <select class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">
+                <option>Bulk Order &amp; MOQ Inquiry</option>
+                <option>Custom OEM / Private Label Production</option>
+                <option>International Freight &amp; Customs</option>
+                <option>Opening a Trade Account</option>
+              </select>
+            </div>
+            <div class="text-sm">
+              <label class="block text-xs font-medium mb-1">Message &amp; Target Quantities *</label>
+              <textarea rows="4" required placeholder="Share target categories, fabrics, estimated piece quantities, and destination country..." class="w-full px-3.5 py-2.5 rounded-xl bg-atelier-cream dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-atelier-oxblood hover:bg-atelier-oxbloodHover text-white text-sm font-medium transition">
+              Send Wholesale Inquiry
+            </button>
+          </form>
+
+          <div id="contact-confirmation-msg" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 text-sm"></div>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const box = document.getElementById('contact-confirmation-msg');
+      if (box) {
+        box.classList.remove('hidden');
+        box.textContent = 'Thank you. Your wholesale inquiry has been assigned to an account manager (typical response under 4 business hours).';
+      }
+      e.target.reset();
+      showToast('Wholesale inquiry submitted');
+    }
+
+    function renderAboutPage() {
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold">About ${escapeHtml(state.brandName)}</h1>
+          <p class="text-sm sm:text-base text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">
+            ${escapeHtml(state.brandName)} was founded to simplify international wholesale sourcing for modest fashion retailers. By pairing disciplined factory production with transparent per-piece fabric, style, and design add-ons, buyers can assemble balanced size runs without navigating bloated SKU matrices.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark">
+              <p class="font-display text-3xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">2,000+</p>
+              <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">Wholesale styles &amp; color/fabric variants</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark">
+              <p class="font-display text-3xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">65+</p>
+              <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">Countries served via air &amp; ocean logistics</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark">
+              <p class="font-display text-3xl font-bold text-atelier-oxblood dark:text-atelier-oxbloodDark">5–12 pcs</p>
+              <p class="text-xs text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">Accessible product-level MOQs with size splits</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPolicyPage(title, subtitle, bullets) {
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+          <div class="pb-4 border-b border-atelier-borderLight dark:border-atelier-borderDark">
+            <h1 class="font-display text-3xl sm:text-4xl font-semibold">${escapeHtml(title)}</h1>
+            <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted mt-1">${escapeHtml(subtitle)}</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-4 text-sm leading-relaxed">
+            ${bullets.map((b) => `<p>${b}</p>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFaqPage() {
+      const faqs = [
+        { q: 'How does product-level MOQ work on a single style?', a: 'Each product specifies a minimum total piece count (for example, 5 pieces). You can split that total across S, M, L, and XL in one bulk add-to-cart action.' },
+        { q: 'Why are Fabric, Style, and Design priced as add-ons instead of separate SKUs?', a: 'Color is modeled as a real stock variation with its own image and stock count, while Fabric, Style, and Design adjust the per-piece unit price cleanly—preventing database SKU explosion across thousands of styles.' },
+        { q: 'Can we order custom embroidery or private labels?', a: 'Yes. Use the Design selector for standard trim/embroidery upgrades or reach out via the WhatsApp OEM desk for custom private-label runs.' },
+        { q: 'How can I test MOQ and add-on pricing changes live?', a: 'Click "Wholesale Config" in the top utility bar to adjust product MOQs, fabric/style/design add-on prices, brand name, and popup settings.' },
+      ];
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold">Wholesale &amp; MOQ Frequently Asked Questions</h1>
+          <div class="space-y-4">
+            ${faqs.map((f) => `
+              <div class="p-5 rounded-2xl bg-white dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark space-y-1.5">
+                <h2 class="font-display text-xl font-semibold">${escapeHtml(f.q)}</h2>
+                <p class="text-sm text-atelier-inkMuted dark:text-atelier-inkDarkMuted leading-relaxed">${escapeHtml(f.a)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ======================================================================
+    // 11. SINGLE PROMOTIONAL POPUP (DELAY ~11s OR EXIT INTENT, ONCE/VISITOR)
+    // ======================================================================
+
+    function schedulePromoPopup() {
+      const delayMs = (Number(state.popupDelaySec) || 11) * 1000;
+      setTimeout(() => {
+        if (!state.popupShownThisSession) {
+          openPromoPopup(false);
+        }
+      }, delayMs);
+
+      document.addEventListener('mouseleave', (e) => {
+        if (e.clientY <= 4 && !state.popupShownThisSession) {
+          openPromoPopup(false);
+        }
+      });
+    }
+
+    function openPromoPopup(forcePreview) {
+      if (state.popupShownThisSession && !forcePreview) return;
+      state.popupShownThisSession = true;
+
+      const headlineEl = document.getElementById('promo-popup-headline');
+      const bodyEl = document.getElementById('promo-popup-body');
+      if (headlineEl) headlineEl.textContent = state.popupHeadline;
+      if (bodyEl) bodyEl.textContent = state.popupBody;
+
+      document.getElementById('promo-popup-backdrop')?.classList.remove('hidden');
+    }
+
+    function closePromoPopup() {
+      document.getElementById('promo-popup-backdrop')?.classList.add('hidden');
+    }
+
+    function handlePopupClaim(e) {
+      e.preventDefault();
+      closePromoPopup();
+      showToast('Trade offer unlocked: Use code NOOR5B2B on qualifying bulk orders');
+    }
+
+    // ======================================================================
+    // 12. WHOLESALE ADMIN / CONFIGURATION MODAL
+    // ======================================================================
+
+    function openAdminModal() {
+      const body = document.getElementById('admin-modal-body');
+      if (!body) return;
+
+      const abaya = state.products.find((p) => p.id === 'prod-abaya-01') || state.products[0];
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Brand Name</label>
+            <input id="admin-brand-input" type="text" value="${escapeHtml(state.brandName)}" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Al-Noor Abaya MOQ (pcs)</label>
+            <input id="admin-abaya-moq" type="number" min="1" max="500" value="${abaya.moq}" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-display text-lg font-semibold">Fabric Add-On Price Adjustments ($/pc)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${Object.entries(state.fabricAddons).map(([k, v]) => `
+              <div class="p-3 rounded-xl bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">
+                <label class="block text-xs font-medium mb-1">${escapeHtml(k)}</label>
+                <input data-addon-type="fabric" data-addon-key="${escapeHtml(k)}" type="number" step="0.5" value="${v}" class="admin-addon-input w-full px-2.5 py-1.5 rounded-lg bg-atelier-cream dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-display text-lg font-semibold">Design Add-On Price Adjustments ($/pc)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${Object.entries(state.designAddons).map(([k, v]) => `
+              <div class="p-3 rounded-xl bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">
+                <label class="block text-xs font-medium mb-1">${escapeHtml(k)}</label>
+                <input data-addon-type="design" data-addon-key="${escapeHtml(k)}" type="number" step="0.5" value="${v}" class="admin-addon-input w-full px-2.5 py-1.5 rounded-lg bg-atelier-cream dark:bg-atelier-cardDark border border-atelier-borderLight dark:border-atelier-borderDark" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-display text-lg font-semibold">Single Buyer Popup Content</h3>
+          <input id="admin-popup-headline" type="text" value="${escapeHtml(state.popupHeadline)}" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark mb-2" />
+          <textarea id="admin-popup-body" rows="2" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-atelier-surfaceDark border border-atelier-borderLight dark:border-atelier-borderDark">${escapeHtml(state.popupBody)}</textarea>
+        </div>
+      `;
+
+      document.getElementById('admin-modal-backdrop')?.classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal-backdrop')?.classList.add('hidden');
+    }
+
+    function saveAdminSettings() {
+      const brandVal = document.getElementById('admin-brand-input')?.value?.trim();
+      if (brandVal) state.brandName = brandVal;
+
+      const moqVal = Math.max(1, parseInt(document.getElementById('admin-abaya-moq')?.value || '5', 10));
+      const abaya = state.products.find((p) => p.id === 'prod-abaya-01');
+      if (abaya) abaya.moq = moqVal;
+
+      document.querySelectorAll('.admin-addon-input').forEach((inp) => {
+        const type = inp.getAttribute('data-addon-type');
+        const key = inp.getAttribute('data-addon-key');
+        const num = Number(inp.value) || 0;
+        if (type === 'fabric' && key) state.fabricAddons[key] = num;
+        if (type === 'design' && key) state.designAddons[key] = num;
+      });
+
+      const pHead = document.getElementById('admin-popup-headline')?.value?.trim();
+      const pBody = document.getElementById('admin-popup-body')?.value?.trim();
+      if (pHead) state.popupHeadline = pHead;
+      if (pBody) state.popupBody = pBody;
+
+      // Rebuild catalog index so MOQ & price updates propagate across catalog
+      state.catalog = generateCatalogIndex(state.products);
+
+      closeAdminModal();
+      renderCurrentPage();
+      showToast('Wholesale MOQ, add-on pricing & brand configuration applied');
+    }
+
+    function resetAdminDefaults() {
+      state.brandName = 'NOOR ATELIER';
+      state.fabricAddons = { 'Standard Nidha': 0, 'Premium Crepe': 5, 'Silk Blend': 9 };
+      state.styleAddons = { 'Classic Open': 0, 'Front Zip': 2, 'Belted Kimono': 3 };
+      state.designAddons = { 'Minimalist Plain': 0, 'Hand-Embroidered Cuff': 5, 'Pearl Trim': 4 };
+      state.popupHeadline = '5% Off First Bulk Order Over 50 Pieces';
+      state.popupBody = 'Mix & match colors, fabrics, and sizes across Abayas, Jalabiyas, and Prayer Sets with factory-direct dispatch.';
+      const abaya = state.products.find((p) => p.id === 'prod-abaya-01');
+      if (abaya) abaya.moq = 5;
+      state.catalog = generateCatalogIndex(state.products);
+
+      openAdminModal();
+      renderCurrentPage();
+      showToast('Reset wholesale configuration to defaults');
+    }
+
+    // ======================================================================
+    // 13. BOOTSTRAP APPLICATION
+    // ======================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initChromeControls();
+      renderCurrentPage();
+      schedulePromoPopup();
+    });
+  </script>
+</body>
+</html>
